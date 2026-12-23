@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon TCG deck helper</title>
+<meta name="description" content="See which decks tournament players use now and finish your own 60-card deck from 516 real lists.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='3' width='20' height='26' rx='3' fill='%2322d3ee'/><rect x='10' y='8' width='12' height='9' rx='1' fill='%2303050c'/></svg>">
+<style>
+  :root { --bg: #03050c; --panel: #0b1120; --line: #1d2a44; --text: #e2f3fe; --dim: #93a8c2; --cyan: #22d3ee; --gold: #fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 32px; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 1.3rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; } .dim { color: var(--dim); font-size: .92rem; }
+  a { color: var(--cyan); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  button, input, select { font: inherit; min-width: 0; max-width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #0f1830; color: var(--text); padding: 8px 14px; }
+  button { cursor: pointer; } button.main { background: var(--cyan); border-color: var(--cyan); color: #03050c; font-weight: 600; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .types { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .types button { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 14px; }
+  .types button[aria-expanded=true] { border-color: var(--cyan); }
+  .bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--cyan); }
+  .share { color: var(--gold); font-weight: 600; }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding: 14px 4px; }
+  .list h3 { font-size: .95rem; color: var(--dim); margin: 0 0 6px; font-weight: 600; } .list ul { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; gap: 10px; padding: 2px 0; } .list b { color: var(--cyan); min-width: 1.6em; text-align: right; } .list .new { color: var(--gold); font-size: .85rem; white-space: nowrap; }
+  form { display: grid; grid-template-columns: 1fr 76px auto; gap: 8px; margin: 14px 0; }
+  .mine { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .mine button { padding: 6px 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  #message { min-height: 1.5em; color: var(--gold); margin: 10px 0 0; }
+  footer { padding-bottom: 40px; }
+  @media (max-width: 520px) { form { grid-template-columns: 1fr 70px; } form button { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pokémon TCG deck helper</h1>
+  <p class="dim">See what tournament players use now, and finish your own deck from their lists.</p>
+</header>
+<main>
+  <section aria-labelledby="build">
+    <h2 id="build">Finish my deck</h2>
+    <p class="dim">Add a few cards that you want to play. The page finds the most similar tournament decks and fills the list up to 60 cards.</p>
+    <form id="add">
+      <input id="card" list="names" placeholder="Card name, e.g. Dreepy" aria-label="Card name" autocomplete="off" required>
+      <input id="count" type="number" min="1" max="60" value="4" aria-label="Copies">
+      <button>Add card</button>
+    </form>
+    <datalist id="names"></datalist>
+    <div class="mine" id="mine"></div>
+    <div class="row"><button class="main" id="finish">Finish my deck</button><button id="copy" hidden>Copy list</button><button id="clear" hidden>Start again</button></div>
+    <p id="message" role="status"></p>
+    <div id="result"></div>
+  </section>
+  <section aria-labelledby="now">
+    <h2 id="now">Most played decks</h2>
+    <p class="dim" id="source"></p>
+    <ul class="types" id="types"></ul>
+  </section>
+  <section aria-labelledby="play">
+    <h2 id="play">Play a practice match</h2>
+    <p>The full app has a 60-card match against the computer, with advice for every move from a trained network. It needs a server, so it does not run on this page.</p>
+    <p><a href="https://github.com/kruthikpranavtr/pokemon_tcg#start">How to start it on your computer</a></p>
+  </section>
+</main>
+<footer class="dim">Fan-made. Not an official Pokémon product.</footer>
+<script type="module">
+import { prepare, complete, limitOf } from './deck.js';
+const $ = id => document.getElementById(id);
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), text == null ? {} : { textContent: text }, props);
+const plain = text => text.toLowerCase().replace(/’/g, "'").replace(/é/g, 'e').trim();
+const link = (text, href) => el('a', text, { href });
+let model, mine = new Map(), listText = '';
+
+function showList(counts, box, own = new Map()) {
+  const names = { P: 'Pokémon', T: 'Trainer', E: 'Energy' };
+  const wrap = el('div', null, { className: 'list' });
+  for (const kind of 'PTE') {
+    const rows = [...counts].filter(([i]) => model.data.cards[i].kind === kind).sort((a, b) => b[1] - a[1] || model.data.cards[a[0]].name.localeCompare(model.data.cards[b[0]].name));
+    if (!rows.length) continue;
+    const part = el('div'), ul = el('ul');
+    part.append(el('h3', `${names[kind]} (${rows.reduce((sum, r) => sum + r[1], 0)})`), ul);
+    for (const [i, count] of rows) {
+      const li = el('li'), added = count - (own.get(i) || 0);
+      li.append(el('b', count), el('span', model.data.cards[i].name));
+      if (own.size && added) li.append(el('span', own.has(i) ? `+${added} added` : 'added', { className: 'new' }));
+      ul.append(li);
+    }
+    wrap.append(part);
+  }
+  box.replaceChildren(wrap);
+}
+
+function showMine() {
+  $('mine').replaceChildren(...[...mine].map(([i, count]) => {
+    const name = model.data.cards[i].name;
+    const button = el('button', `${count} ${name} ×`, { type: 'button', ariaLabel: `Remove ${name}` });
+    button.onclick = () => { mine.delete(i); reset(); showMine(); };
+    return button;
+  }));
+  $('clear').hidden = !mine.size;
+}
+function reset(message = '') { $('message').textContent = message; $('result').replaceChildren(); $('copy').hidden = true; }
+
+$('add').onsubmit = event => {
+  event.preventDefault();
+  if (!model) return;
+  const wanted = plain($('card').value);
+  const i = model.data.cards.findIndex(c => !c.unknown && plain(c.name) === wanted);
+  if (i < 0) return reset(`None of the ${model.data.decks.length} tournament decks plays "${$('card').value.trim()}". Choose a name from the list.`);
+  const card = model.data.cards[i], others = [...mine].reduce((sum, [k, n]) => sum + (k === i ? 0 : n), 0);
+  if (card.ace && [...mine.keys()].some(k => k !== i && model.data.cards[k].ace)) return reset('A deck can have only one ACE SPEC card.');
+  const asked = Math.max(1, Math.floor(+$('count').value || 1)), count = Math.min(asked, limitOf(card), 60 - others);
+  if (count < 1) return reset('The deck already has 60 cards.');
+  mine.set(i, count);
+  reset(count < asked ? `Added ${count}: that is the most that fits for ${card.name}.` : '');
+  $('card').value = ''; showMine(); $('card').focus();
+};
+$('finish').onclick = () => {
+  if (!model) return;
+  if (!mine.size) return reset('Add at least one card first.');
+  const { deck, similar } = complete(model, mine);
+  showList(deck, $('result'), mine);
+  const seen = similar.reduce((sum, d) => sum.set(d.name, (sum.get(d.name) || 0) + 1), new Map());
+  const top = [...seen].sort((a, b) => b[1] - a[1])[0];
+  $('message').textContent = top ? `60 cards. Closest tournament deck: ${top[0]} (best similar list: place ${Math.min(...similar.map(d => d.place))}).` : '60 cards from the most common choices. Add a Pokémon for a better match.';
+  listText = [...deck].map(([i, n]) => `${n} ${model.data.cards[i].name}`).join('\n');
+  $('copy').hidden = false;
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(listText); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Copy is blocked here'; }
+  setTimeout(() => ($('copy').textContent = 'Copy list'), 1500);
+};
+$('clear').onclick = () => { mine = new Map(); reset(); showMine(); };
+
+try {
+  const response = await fetch('data.json');
+  if (!response.ok) throw new Error(response.status);
+  const data = await response.json();
+  model = prepare(data);
+  $('names').append(...data.cards.filter(c => !c.unknown).map(c => c.name).sort().map(name => el('option', null, { value: name })));
+  const day = text => new Date(text + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('source').append(`Share of tournament decks on ${day(data.updated)}, `, link('Limitless TCG', data.shareSource), `. Lists: all ${data.decks.length} decks of the `, link(data.event, data.source), `, ${day(data.date)}. Choose a deck to see its best list.`);
+  const largest = data.types[0].share;
+  for (const type of data.types) {
+    const li = el('li'), button = el('button', null, { type: 'button', ariaExpanded: 'false' }), box = el('div'), bar = el('span', null, { className: 'bar' }), fill = el('i');
+    fill.style.width = `${type.share / largest * 100}%`; bar.append(fill);
+    button.append(el('span', type.name), el('span', `${(type.share * 100).toFixed(1)}%`, { className: 'share' }), el('span', `${type.decks} decks at the event, best place ${type.best}`, { className: 'dim' }), bar);
+    button.onclick = () => {
+      const open = button.ariaExpanded === 'true';
+      button.ariaExpanded = String(!open);
+      if (open) return box.replaceChildren();
+      const counts = new Map();
+      for (let i = 0; i < type.list.length; i += 2) counts.set(type.list[i], type.list[i + 1]);
+      showList(counts, box);
+    };
+    li.append(button, box); $('types').append(li);
+  }
+} catch { reset('The deck data could not be loaded. Please reload the page.'); }
+</script>
+</body>
+</html>

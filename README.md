@@ -3,6 +3,9 @@
 Play a 60-card match in the browser against a computer opponent, with advice for every move. Open packs, collect cards,
 build decks, and see what tournament players use now. Fan-made, not an official Pokémon product.
 
+**Deck helper without a server:** https://kruthikpranavtr.github.io/pokemon_tcg/ shows the decks that players use now and finishes your deck.
+Its files are in `site/`. After the data changes, run `python tools/build_site.py`.
+
 ## Start
 
 ```bash
