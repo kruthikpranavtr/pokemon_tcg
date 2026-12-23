@@ -2,7 +2,7 @@
 Canonical 9-Type Pokémon Energy System Configuration and Cost Engine
 Source of truth for Energy types, card definitions, symbol mappings, and attack validation.
 """
-from typing import Dict, List, Any, Union, Tuple, Optional
+from typing import Dict, List, Any, Union, Tuple, Optional, Set
 from collections import Counter
 import re
 
