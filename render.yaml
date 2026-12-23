@@ -1,0 +1,8 @@
+# Hosting on Render: dashboard.render.com > New > Blueprint > choose this repository.
+# On the free plan the accounts are lost at every restart. A paid plan can keep them on a disk mounted at /data.
+services:
+  - type: web
+    name: pokemon-tcg
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health

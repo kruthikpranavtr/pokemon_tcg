@@ -84,3 +84,8 @@ file named by `POKEMON_TCG_DB`; keep it on a disk that survives restarts. It is 
 - `src/models/deck_optimizer.py`: deck builder
 - `src/api.py`, `src/dashboard_template.py`: server and page
 - `src/tcg_ai/`, `src/models/card_vision_gnn.py`, `old_scripts/`: earlier experiments that the app does not use
+
+## Put it online
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/pokemon_tcg) reads `render.yaml` and starts the site with its server. Render asks for nothing.
+The free plan sleeps after 15 minutes without visitors, so the first page can take about a minute.
