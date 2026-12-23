@@ -88,7 +88,7 @@ class TestCollectionGameplayIntegration(unittest.TestCase):
         headers = {"Authorization": f"Bearer {token}"}
 
         # Give user specific owned cards: 3 Basics and 1 Stage 1
-        db.add_cards_to_user_collection(user["id"], ["sv3-26", "pkm-0025", "pkm-0133", "sv3-27"])
+        db.add_cards_to_user_collection(user["id"], ["788", "948", "43", "789"])
         # sv3-26: Charmander (Basic)
         # pkm-0025: Pikachu (Basic)
         # pkm-0133: Eevee (Basic)

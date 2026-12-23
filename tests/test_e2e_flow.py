@@ -135,12 +135,14 @@ class TestE2EBattleFlow(unittest.TestCase):
 
         # STEP 12: Attack and Knockout
         tcg_match_engine.player_active["attached_energy"] = ["Lightning", "Lightning"]
-        tcg_match_engine.opp_active["current_hp"] = 20
+        attack = max(tcg_match_engine.player_active["attacks"], key=lambda a: a["base_damage"])
+        tcg_match_engine.player_active["attached_energy"] = list(attack["cost"])
+        tcg_match_engine.opp_active["current_hp"] = 5
         tcg_match_engine.opp_bench[0] = tcg_match_engine._create_pokemon_dict("Charmander", tcg_match_engine._get_meta("Charmander"))
         initial_prizes_taken = tcg_match_engine.player_prizes_taken
 
         atk_res = self.client.post("/api/v1/match/attack", headers=self.headers, json={
-            "attack_name": "Quick Attack",
+            "attack_name": attack["name"],
             "base_damage": 30
         })
         self.assertEqual(atk_res.status_code, 200)

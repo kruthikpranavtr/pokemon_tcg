@@ -101,6 +101,10 @@ class RulesEngine:
         if not cost:
             return True
 
+        # The retreat cost of a card is stored as a number of energies of any type
+        if isinstance(cost, (int, float)):
+            cost = ["Colorless"] * int(cost)
+
         # Normalize attached energies to string type names
         attached_pool: List[str] = []
         for e in attached_energies:

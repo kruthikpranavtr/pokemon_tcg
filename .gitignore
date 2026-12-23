@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -9,3 +9,7 @@ venv/
 .idea/
 .DS_Store
 *.log
+
+# Accounts, sessions and collections stay on this computer. The server creates the file when it starts.
+data/*.db
+node_modules/

@@ -98,14 +98,14 @@ class TestAuthAndCollection(unittest.TestCase):
         user = db.register_user(f"FilterUser_{uid}", f"filter_{uid}@kanto.com", "Pass1234!")
 
         # Add known specific cards
-        db.add_cards_to_user_collection(user["id"], ["sv3-26", "sv3-26", "sv3-27", "trainer_potion", "sve-1"])
+        db.add_cards_to_user_collection(user["id"], ["788", "788", "789", "1117", "1"])
 
         # Verify quantities
         col = db.get_user_collection(user["id"])
-        charmander = next(c for c in col if c["card_id"] == "sv3-26")
+        charmander = next(c for c in col if c["card_id"] == "788")
         self.assertEqual(charmander["quantity"], 2, "Charmander quantity should be 2")
 
-        potion = next(c for c in col if c["card_id"] == "trainer_potion")
+        potion = next(c for c in col if c["card_id"] == "1117")
         self.assertEqual(potion["quantity"], 1, "Potion quantity should be 1")
 
         # Category filter: pokemon

@@ -505,11 +505,20 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         /* 3-COLUMN MATCH ARENA */
         .app-3col-layout {
             display: grid;
-            grid-template-columns: 280px 1fr 300px;
+            grid-template-columns: 280px minmax(0, 1fr) 300px;
             gap: 18px;
         }
         @media (max-width: 1200px) {
-            .app-3col-layout { grid-template-columns: 1fr; }
+            .app-3col-layout { grid-template-columns: minmax(0, 1fr); }
+            .app-3col-layout .tcg-playmat-container { order: -1; }
+            .app-3col-layout .side-column-panel { max-height: none; }
+        }
+        @media (max-width: 600px) {
+            .tcg-playmat-container .bench-grid { grid-template-columns: minmax(0, 1fr); }
+            .tcg-playmat-container { padding: 10px; min-width: 0; }
+            .tcg-playmat-container > * { min-width: 0; }
+            .tcg-playmat-container [style*="display:flex"] { flex-wrap: wrap; }
+            .tcg-playmat-container [style*="flex:1"] { flex-basis: 170px !important; }
         }
 
         .side-column-panel {
@@ -755,7 +764,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
     <div class="cyber-container">
         <!-- HEADER -->
         <header>
-            <div class="cyber-badge">🏆 OFFICIAL POKÉMON TCG ESPORTS MATCH ARENA // VER 2.2</div>
+            <div class="cyber-badge">FAN-MADE PRACTICE ARENA // NOT AN OFFICIAL POKÉMON PRODUCT</div>
             <h1 class="cyber-glitch-title">POKÉMON TCG // COMPETITIVE MATCH ENGINE</h1>
         </header>
 
@@ -803,7 +812,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             <button id="tab-btn-pack" class="tab-btn" onclick="switchMode('pack')">🎁 OPEN CARD PACK</button>
             <button id="tab-btn-cards" class="tab-btn" onclick="switchMode('cards')">🎴 YOUR AVAILABLE CARDS</button>
             <button id="tab-btn-match" class="tab-btn active" onclick="switchMode('match')">⚔️ 60-CARD LIVE MATCH</button>
-            <button id="tab-btn-deck" class="tab-btn" onclick="switchMode('deck')">🏆 PRE-SET META ARCHETYPES</button>
+            <button id="tab-btn-deck" class="tab-btn" onclick="switchMode('deck')">🏆 TOURNAMENT DECKS</button>
             <button id="tab-btn-history" class="tab-btn" onclick="switchMode('history')">📜 PACK HISTORY</button>
         </div>
 
@@ -812,7 +821,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             <div class="pack-open-container">
                 <div class="pack-hero-stage">
                     <div style="font-family:var(--font-orbitron); font-size:1.4rem; font-weight:900; color:var(--neon-cyan); margin-bottom:8px; text-shadow:0 0 15px rgba(34, 211, 238,0.6);">
-                        🎁 OFFICIAL 8-CARD BOOSTER PACK
+                        🎁 8-CARD PACK
                     </div>
                     <div style="font-size:0.85rem; color:var(--text-dim); margin-bottom:18px;">
                         Guaranteed: <b>5 Pokémon Cards</b> + <b>3 Trainer/Energy Cards</b> &bull; Duplicates Allowed (~40% owned probability)
@@ -878,7 +887,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                             ⚠️ YOUR BATTLE DECK IS EMPTY!
                         </div>
                         <div style="font-size:0.85rem; color:#cbd5e1; margin-top:4px;">
-                            Add cards from your collection below or click <b>Quick Auto-Fill</b> to assemble 60 cards, then click <b>Save & Start Battle</b> to begin!
+                            Add cards from your collection below or click <b>Quick Auto-Fill</b> to assemble 60 cards, then click <b>Save & Start Battle</b> to begin. No account needed for a practice match.
                         </div>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -887,6 +896,9 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         </button>
                         <button class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(34, 211, 238,0.4);" onclick="saveAndStartBattle()">
                             ⚔️ SAVE & START BATTLE
+                        </button>
+                        <button class="btn-action-main" style="padding:8px 18px; font-size:0.8rem;" onclick="startPracticeMatch()">
+                            ▶ PRACTICE MATCH WITH A READY DECK
                         </button>
                     </div>
                 </div>
@@ -929,11 +941,11 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 </div>
 
                 <!-- Deck Tabs (Slot 1, Slot 2, Slot 3) -->
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(34, 211, 238,0.2); padding-bottom:8px;">
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(34, 211, 238,0.2); padding-bottom:8px;">
                     <button id="deck-tab-1" class="tab-btn active" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(1)">My Deck 1 (<span id="deck-count-tab-1">0</span>/60)</button>
                     <button id="deck-tab-2" class="tab-btn" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(2)">My Deck 2 (<span id="deck-count-tab-2">0</span>/60)</button>
                     <button id="deck-tab-3" class="tab-btn" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(3)">My Deck 3 (<span id="deck-count-tab-3">0</span>/60)</button>
-                    <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+                    <div style="margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                         <input type="text" id="deck-name-input" class="neon-input" style="padding:5px 10px; font-size:0.78rem; width:180px; margin:0;" placeholder="Deck Name" value="My Deck 1" onchange="updateCurrentDeckName(this.value)">
                         <span id="deck-total-count-badge" class="cyber-badge" style="font-size:0.75rem; padding:4px 10px;">Cards: <b id="deck-cards-count" style="color:#fff;">0</b> / 60</span>
                     </div>
@@ -1000,70 +1012,67 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 <!-- LEFT COLUMN: AI RECOMMENDATION SYSTEM -->
                 <div class="side-column-panel">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <div class="section-label" style="color:var(--neon-cyan); margin-bottom:0;"><span>🧠 AI STRATEGIC ENGINE</span></div>
-                        <span id="left-engine-badge" class="cyber-badge" style="font-size:0.6rem; padding:2px 6px;">POMDP MCTS</span>
+                        <div class="section-label" style="color:var(--neon-cyan); margin-bottom:0;"><span>🧠 AI MATCH ADVISOR</span></div>
+                        <span id="left-engine-badge" class="cyber-badge" style="font-size:0.6rem; padding:2px 6px;">TRAINED</span>
                     </div>
 
                     <!-- WIN RATE & CONFIDENCE INTERVAL -->
                     <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(34, 211, 238,0.2); border-radius:8px; padding:10px; text-align:center;">
-                        <div style="font-size:0.7rem; color:var(--text-dim); font-family:var(--font-orbitron);">LIVE MATCH WIN RATE</div>
+                        <div style="font-size:0.7rem; color:var(--text-dim); font-family:var(--font-orbitron);">CHANCE TO WIN AFTER THE BEST MOVE</div>
                         <div id="left-win-pct" style="font-family:var(--font-orbitron); font-size:1.8rem; font-weight:900; color:var(--neon-cyan);">--%</div>
-                        <div id="left-confidence-interval" style="font-size:0.68rem; color:#94a3b8; font-family:var(--font-mono); margin-top:2px;">95% CI: [--%, --%] &bull; 100 Sims</div>
+                        <div id="left-confidence-interval" style="font-size:0.68rem; color:#94a3b8; font-family:var(--font-mono); margin-top:2px;">Waiting for the match</div>
                     </div>
                     
                     <!-- TOP RECOMMENDED ACTION -->
                     <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:10px;">
                         <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-cyan); margin-bottom:4px;">TOP RECOMMENDED ACTION</div>
                         <div id="left-rec-action" style="font-family:var(--font-orbitron); font-size:0.88rem; font-weight:800; color:#fff;">Evaluating Match State...</div>
-                        <div id="left-rec-desc" style="font-size:0.78rem; color:#cbd5e1; margin-top:4px; line-height:1.3;">AI Engine computes real-time optimal plays from the arena...</div>
+                        <div id="left-rec-desc" style="font-size:0.78rem; color:#cbd5e1; margin-top:4px; line-height:1.3;">Every legal move is tried on copies of the match.</div>
                     </div>
 
                     <!-- THE WINNING ROUTE ROADMAP -->
                     <div id="left-winning-route-box" style="background:rgba(34, 211, 238,0.04); border:1px solid rgba(34, 211, 238,0.3); border-radius:8px; padding:10px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <div style="font-family:var(--font-orbitron); font-size:0.72rem; color:var(--neon-cyan); font-weight:800;">🎯 THE WINNING ROUTE</div>
-                            <span id="left-route-turns" class="cyber-badge" style="font-size:0.62rem; padding:1px 6px; border-color:var(--neon-green); color:var(--neon-green);">3 TURNS</span>
+                            <div style="font-family:var(--font-orbitron); font-size:0.72rem; color:var(--neon-cyan); font-weight:800;">🎯 PLAN FOR THIS TURN</div>
+                            <span id="left-route-turns" class="cyber-badge" style="font-size:0.62rem; padding:1px 6px; border-color:var(--neon-green); color:var(--neon-green);">–</span>
                         </div>
-                        <div id="left-route-summary" style="font-size:0.75rem; color:#e2f3fe; margin-bottom:8px; font-weight:600;">Mapping optimal prize extraction sequence...</div>
+                        <div id="left-route-summary" style="font-size:0.75rem; color:#e2f3fe; margin-bottom:8px; font-weight:600;">No plan yet.</div>
                         <div id="left-route-steps" style="display:flex; flex-direction:column; gap:6px; font-size:0.72rem;">
                             <!-- Steps rendered dynamically -->
                         </div>
                         <div id="left-route-condition" style="margin-top:8px; font-size:0.68rem; color:#fbbf24; font-family:var(--font-mono); border-top:1px dashed rgba(255,255,255,0.1); padding-top:6px;">
-                            💡 Key: Maintain energy tempo and protect bench attackers.
+                            
                         </div>
                     </div>
 
                     <!-- TOP RANKED PLAYS WITH DELTAS -->
                     <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:10px;">
-                        <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-amber); margin-bottom:4px;">TOP RANKED PLAYS &bull; Δ%</div>
+                        <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-amber); margin-bottom:4px;">OTHER MOVES &bull; POINTS</div>
                         <div id="left-ranked-list" style="font-size:0.75rem; display:flex; flex-direction:column; gap:4px;">
-                            <div>1. Calculating optimal play...</div>
-                            <div>2. Evaluating counter-attacks...</div>
-                            <div>3. Analyzing energy tempo...</div>
                         </div>
                     </div>
 
                     <!-- PREDICTED OPPONENT COUNTER & RESPONSE -->
                     <div id="left-opponent-responses-box" style="background:rgba(168, 85, 247,0.04); border:1px solid rgba(168, 85, 247,0.25); border-radius:8px; padding:10px;">
-                        <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-magenta); margin-bottom:4px;">🔮 PREDICTED OPPONENT COUNTER</div>
-                        <div id="left-opp-dangerous" style="font-size:0.75rem; color:#fca5a5; font-weight:700;">Anticipating opponent counter-offensive...</div>
-                        <div id="left-opp-counter" style="font-size:0.72rem; color:#cbd5e1; margin-top:4px; line-height:1.3;">Counter-strategy: Preserve bench reserve security.</div>
+                        <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-magenta); margin-bottom:4px;">🔮 OPPONENT'S NEXT TURN</div>
+                        <div id="left-opp-dangerous" style="font-size:0.75rem; color:#fca5a5; font-weight:700;">–</div>
+                        <div id="left-opp-counter" style="font-size:0.72rem; color:#cbd5e1; margin-top:4px; line-height:1.3;"></div>
                     </div>
 
                     <!-- MATHEMATICAL FORMULA & EXPECTED VALUE -->
                     <div id="left-math-analysis-box" style="background:rgba(2,4,9,0.8); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 10px; font-family:var(--font-mono); font-size:0.68rem;">
-                        <div style="color:var(--text-dim); margin-bottom:3px;">FORMULA:</div>
-                        <div id="left-math-formula" style="color:var(--neon-cyan); word-break:break-all;">Damage = Base * Type Multiplier (+50% Adv / -50% Disadv / Normal)</div>
-                        <div id="left-math-ev" style="color:#94a3b8; margin-top:4px;">EV: +0.5000 &bull; Knockout: 50% &bull; Risk: LOW</div>
+                        <div style="color:var(--text-dim); margin-bottom:3px;">DAMAGE:</div>
+                        <div id="left-math-formula" style="color:var(--neon-cyan); overflow-wrap:anywhere;">–</div>
+                        <div id="left-math-ev" style="color:#94a3b8; margin-top:4px;"></div>
                     </div>
 
                     <!-- CONTROLS -->
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <button id="btn-compute-winning-route" class="btn-action-main" style="width:100%; padding:9px; font-size:0.78rem; border-color:var(--neon-cyan);" onclick="fetchStrategicAiAnalysis('BALANCED')">
-                            🧠 COMPUTE WINNING ROUTE
+                            🧠 WORK OUT AGAIN
                         </button>
                         <button id="btn-execute-ai" class="btn-action-main" style="width:100%; padding:9px; font-size:0.78rem; border-color:var(--neon-green); color:#fff;" onclick="executeAiRecommendation()">
-                            ⚡ EXECUTE AI PLAY
+                            ⚡ PLAY THE NEXT STEP
                         </button>
                     </div>
                 </div>
@@ -1262,13 +1271,17 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         <!-- ================= VIEW 4: PRE-SET META ARCHETYPES ================= -->
         <div id="view-deck" style="display:none;" class="all-cards-section">
             <div style="font-family:var(--font-orbitron); font-size:1.2rem; font-weight:900; color:var(--neon-cyan); margin-bottom:12px;">
-                🏆 OFFICIAL CHAMPIONSHIP META PRESETS
+                🏆 TOURNAMENT DECKS
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-                <button class="btn-cyber-sm" onclick="renderDeckBuilderPreview('charizard-ex-pidgeot')">Charizard ex / Pidgeot ex</button>
-                <button class="btn-cyber-sm" onclick="renderDeckBuilderPreview('miraidon-ex-regieleki')">Miraidon ex / Regieleki</button>
-                <button class="btn-cyber-sm" onclick="renderDeckBuilderPreview('gardevoir-ex')">Gardevoir ex / Scream Tail</button>
-            </div>
+            <div id="meta-source" style="font-size:0.78rem; color:#cbd5e1; margin-bottom:12px;">Loading the current decks...</div>
+            <div id="meta-deck-buttons" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;"></div>
+            <form id="complete-deck-form" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px;" onsubmit="completeDeck(event)">
+                <label for="complete-card" style="font-size:0.82rem; color:#fff; font-weight:700;">Build a deck around a card</label>
+                <input id="complete-card" list="complete-card-names" placeholder="for example Dragapult ex" autocomplete="off" required style="flex:1 1 200px; min-width:0; background:rgba(2,4,9,0.8); border:1px solid rgba(34, 211, 238,0.4); border-radius:6px; color:#fff; padding:8px 10px; font-size:0.85rem;">
+                <datalist id="complete-card-names"></datalist>
+                <button type="submit" class="btn-cyber-sm">Build 60 cards</button>
+            </form>
+            <div id="deck-preview-title" style="font-size:0.85rem; color:#fff; font-weight:700; margin-bottom:10px;"></div>
             <div id="deck-preview-cards" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px;"></div>
         </div>
 
@@ -1422,8 +1435,8 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         ALL_CARDS_MAP = {};
                         data.cards.forEach(c => {
                             if (c.card_id) ALL_CARDS_MAP[String(c.card_id).trim()] = c;
-                            if (c.name) ALL_CARDS_MAP[String(c.name).toLowerCase().trim()] = c;
-                            if (c.card_name) ALL_CARDS_MAP[String(c.card_name).toLowerCase().trim()] = c;
+                            // Several cards share a name. Like the server, take the first one.
+                            [c.name, c.card_name].filter(Boolean).map(n => String(n).toLowerCase().trim()).forEach(n => { if (!ALL_CARDS_MAP[n]) ALL_CARDS_MAP[n] = c; });
                         });
                     }
                 }
@@ -1433,9 +1446,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
 
         function getCardImageUrl(meta, cardName) {
-            if (meta && meta.image && meta.image.startsWith('/static/')) return meta.image;
+            if (meta && meta.image && (meta.image.startsWith('/static/') || meta.image.startsWith('https://'))) return meta.image;
             if (meta && meta.card_id) {
                 const cid = String(meta.card_id).trim();
+                if (cid.startsWith('energy_')) return '/static/card_images/placeholder_energy.svg';
                 const m = ALL_CARDS_MAP[cid];
                 if (m && m.image) return m.image;
                 return `/static/card_images/${cid}.png`;
@@ -1857,7 +1871,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             } else if (mode === 'history') {
                 loadPackHistory();
             } else if (mode === 'deck') {
-                renderDeckBuilderPreview('charizard-ex-pidgeot');
+                loadMetaDecks();
             }
         }
 
@@ -2331,6 +2345,13 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             if (banner) banner.style.display = 'none';
         }
 
+        async function startPracticeMatch() {
+            hideDeckBuilderEmptyPrompt();
+            await startNewMatch(false, true);
+            switchMode('match');
+            document.getElementById('view-match').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         async function quickAutoFillAndStartBattle() {
             autoCompleteBalancedDeck();
             await saveAndStartBattle();
@@ -2668,11 +2689,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     console.log("[SHUFFLE] Player and AI 60-card decks shuffled.");
                     const remainingDeck = (CURRENT_MATCH_STATE.player && (CURRENT_MATCH_STATE.player.deck_count !== undefined ? CURRENT_MATCH_STATE.player.deck_count : (CURRENT_MATCH_STATE.player.deck || []).length)) || 49;
                     console.log(`[INITIAL DRAW] 5 cards dealt to Player hand. Face-down deck remaining: ${remainingDeck} cards.`);
+                    LAST_AI_REPORT = data.ai_recommendation || null;
+                    CURRENT_ROUTE_STEP_INDEX = 0;
                     updateMatchView(CURRENT_MATCH_STATE);
-                    if (data.ai_recommendation) {
-                        LAST_AI_REPORT = data.ai_recommendation;
-                        renderStrategicAiReport(data.ai_recommendation);
-                    }
+                    if (LAST_AI_REPORT) renderStrategicAiReport(LAST_AI_REPORT);
                     return;
                 }
             } catch (err) {
@@ -3101,7 +3121,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 const res = await fetch('/api/v1/match/retreat', {
                     method: 'POST',
                     headers: headers,
-                    body: JSON.stringify({ bench_slot: benchIndex })
+                    body: JSON.stringify({ bench_slot: benchSlot(benchIndex) })
                 });
                 if (res.ok) {
                     const data = await res.json();
@@ -3164,12 +3184,13 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 const res = await fetch('/api/v1/match/promote-active', {
                     method: 'POST',
                     headers: headers,
-                    body: JSON.stringify({ bench_slot: benchIndex })
+                    body: JSON.stringify({ bench_slot: benchSlot(benchIndex) })
                 });
                 if (res.ok) {
                     const data = await res.json();
                     CURRENT_MATCH_STATE = data.match_state;
                     updateMatchView(CURRENT_MATCH_STATE);
+                    runDynamicAiAnalysis(CURRENT_MATCH_STATE);
                     return;
                 }
             } catch(e) {
@@ -3188,6 +3209,9 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             if (!state) return;
             CURRENT_MATCH_STATE = state;
             window.CURRENT_MATCH_STATE = state;
+            const knockout = document.getElementById('ko-modal');
+            if (state.phase === 'WAITING_FOR_PROMOTION') openKnockoutPromotionModal();
+            else if (knockout) knockout.style.display = 'none';
 
             const pDeckCount = (state.player && (state.player.deck_count !== undefined ? state.player.deck_count : (state.player.deck || []).length)) || 0;
             const oppDeckCount = (state.opponent && (state.opponent.deck_count !== undefined ? state.opponent.deck_count : (state.opponent.deck || []).length)) || 0;
@@ -3650,47 +3674,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 }
             }
 
-            const oppActive = (CURRENT_MATCH_STATE && CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.active_spot) || {};
-            const oppType = oppActive.pokemon_type || 'Colorless';
-            const basicEvals = [];
-
-            hand.forEach(c => {
-                const cname = typeof c === 'string' ? c : (c.name || c.card_name);
-                const meta = getCardMeta(cname);
-                if (isBasicPokemon(meta)) {
-                    const hp = meta.hp || 70;
-                    const attacks = meta.attacks || [];
-                    const maxDmg = attacks.reduce((max, a) => Math.max(max, a.base_damage || 0), 30);
-                    const minCost = attacks.reduce((min, a) => Math.min(min, (a.cost || []).length || 1), 1);
-                    const weakness = meta.weakness || '';
-                    const hasDisadvantage = weakness.toLowerCase().includes(oppType.toLowerCase());
-
-                    let winProb = 0.52 + (hp - 70) * 0.002 + (maxDmg - 30) * 0.003 - (minCost - 1) * 0.02;
-                    if (hasDisadvantage) winProb -= 0.08;
-                    winProb = Math.min(0.89, Math.max(0.45, winProb));
-
-                    basicEvals.push({
-                        card_name: cname,
-                        hp: hp,
-                        max_damage: maxDmg,
-                        winning_probability: winProb,
-                        winning_probability_pct: (winProb * 100).toFixed(1) + '%'
-                    });
-                }
-            });
-
-            basicEvals.sort((a, b) => b.winning_probability - a.winning_probability);
-            if (basicEvals.length === 0) return null;
-
-            const recMain = basicEvals[0];
-            const recBench = basicEvals.slice(1, 4);
-            return {
-                recommended_main: recMain,
-                recommended_bench: recBench,
-                all_evaluations: basicEvals,
-                summary: `Place [${recMain.card_name}] into Main (${recMain.winning_probability_pct} Win Possibility)` +
-                         (recBench.length > 0 ? `, and [${recBench.map(b => b.card_name).join(', ')}] onto Bench.` : '.')
-            };
+            return null; // the chances come from the server only
         }
 
         function renderHandGrid(hand) {
@@ -3833,8 +3817,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         aiBadge = `<span style="background:rgba(34, 211, 238,0.25); border:1px solid var(--neon-cyan); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:var(--neon-cyan); font-weight:900;">⭐ AI MAIN (${aiRec.recommended_main.winning_probability_pct})</span>`;
                         if (!isSelected) borderGlow = 'var(--neon-cyan)';
                     } else if (aiRec.recommended_bench && aiRec.recommended_bench.some(b => b.card_name === cname)) {
-                        const bObj = aiRec.recommended_bench.find(b => b.card_name === cname);
-                        aiBadge = `<span style="background:rgba(34, 211, 238,0.2); border:1px solid var(--neon-green); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:#86efac; font-weight:800;">⭐ AI BENCH (${bObj ? bObj.winning_probability_pct : 'High'})</span>`;
+                        aiBadge = `<span style="background:rgba(34, 211, 238,0.2); border:1px solid var(--neon-green); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:#86efac; font-weight:800;">⭐ AI BENCH</span>`;
                         if (!isSelected) borderGlow = 'var(--neon-green)';
                     }
                 }
@@ -3962,11 +3945,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         return;
                     }
                     CURRENT_MATCH_STATE = data.match_state;
+                    LAST_AI_REPORT = data.ai_recommendation || null;
+                    CURRENT_ROUTE_STEP_INDEX = 0;
                     updateMatchView(CURRENT_MATCH_STATE);
-                    if (data.ai_recommendation) {
-                        LAST_AI_REPORT = data.ai_recommendation;
-                        renderStrategicAiReport(data.ai_recommendation);
-                    }
+                    if (LAST_AI_REPORT) renderStrategicAiReport(LAST_AI_REPORT);
                     return;
                 }
             } catch(e) {
@@ -4047,6 +4029,12 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             await matchPlayCard(cname, resolvedTarget);
         }
 
+        // 'bench_1' on the page is the second Pokémon on the Bench; the plan already uses the server's places
+        function serverTarget(target) {
+            const found = /^bench_(\\d)$/.exec(String(target || ''));
+            return found ? `bench_${benchSlot(Number(found[1]))}` : (target || 'active');
+        }
+
         async function matchPlayCard(cname, target = null) {
             if (!CURRENT_MATCH_STATE || !CURRENT_MATCH_STATE.is_player_turn || IS_AI_PROCESSING) return;
 
@@ -4082,7 +4070,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 const res = await fetch('/api/v1/match/play', {
                     method: 'POST',
                     headers: headers,
-                    body: JSON.stringify({ card_name: cname, target: target || "active" })
+                    body: JSON.stringify({ card_name: cname, target: serverTarget(target) })
                 });
                 if (res.ok) {
                     const data = await res.json();
@@ -4094,11 +4082,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     }
                     CURRENT_MATCH_STATE = data.match_state;
                     console.log(`[PLAY CARD] Successfully played [${cname}]`);
+                    LAST_AI_REPORT = data.ai_recommendation || null;
+                    CURRENT_ROUTE_STEP_INDEX = 0;
                     updateMatchView(CURRENT_MATCH_STATE);
-                    if (data.ai_recommendation) {
-                        LAST_AI_REPORT = data.ai_recommendation;
-                        renderStrategicAiReport(data.ai_recommendation);
-                    }
+                    if (LAST_AI_REPORT) renderStrategicAiReport(LAST_AI_REPORT);
                     return;
                 }
             } catch(e) {
@@ -4193,11 +4180,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         return;
                     }
                     CURRENT_MATCH_STATE = data.match_state;
+                    LAST_AI_REPORT = data.ai_recommendation || null;
+                    CURRENT_ROUTE_STEP_INDEX = 0;
                     updateMatchView(CURRENT_MATCH_STATE);
-                    if (data.ai_recommendation) {
-                        LAST_AI_REPORT = data.ai_recommendation;
-                        renderStrategicAiReport(data.ai_recommendation);
-                    }
+                    if (LAST_AI_REPORT) renderStrategicAiReport(LAST_AI_REPORT);
                     return;
                 }
             } catch(e) {
@@ -4272,11 +4258,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     await new Promise(r => setTimeout(r, 650));
                     CURRENT_MATCH_STATE = data.match_state;
                     IS_AI_PROCESSING = false;
+                    LAST_AI_REPORT = data.ai_recommendation || null;
+                    CURRENT_ROUTE_STEP_INDEX = 0;
                     updateMatchView(CURRENT_MATCH_STATE);
-                    if (data.ai_recommendation) {
-                        LAST_AI_REPORT = data.ai_recommendation;
-                        renderStrategicAiReport(data.ai_recommendation);
-                    }
+                    if (LAST_AI_REPORT) renderStrategicAiReport(LAST_AI_REPORT);
                     return;
                 }
             } catch(e) {
@@ -4364,112 +4349,47 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
         function runDynamicAiAnalysis(state) {
             if (!state || state.winner) return;
-            const pActive = state.player.active_spot;
-            const oppActive = state.opponent.active_spot;
-            const hpRatio = (pActive.current_hp / (oppActive.current_hp || 1));
-            const winPct = Math.min(95, Math.max(10, Math.round(50 * hpRatio)));
+            fetchStrategicAiAnalysis('BALANCED');
+        }
 
-            document.getElementById('left-win-pct').textContent = `${winPct}%`;
-            document.getElementById('left-rec-action').textContent = `Strike with [${pActive.name}]`;
-            document.getElementById('left-rec-desc').textContent = `Optimal sequence: Attach Energy, bench Basic Pokémon, then attack for maximum tempo advantage.`;
-            document.getElementById('left-ranked-list').innerHTML = `
-                <div>1. Attack active [${oppActive.name}] &bull; <span style="color:var(--neon-green); font-weight:800;">${winPct}% Win Rate</span></div>
-                <div>2. Attach Energy to Bench Pokémon &bull; <span style="color:var(--neon-green); font-weight:800;">${Math.max(10, winPct - 8)}% Win Rate</span></div>
-                <div>3. Draw additional cards &bull; <span style="color:var(--neon-green); font-weight:800;">${Math.max(10, winPct - 14)}% Win Rate</span></div>
-            `;
-
-            // Trigger POMDP MCTS Strategic Analysis in background
-            fetchStrategicAiAnalysis('FAST');
+        function showAdvisorOffline() {
+            LAST_AI_REPORT = null;
+            document.getElementById('left-win-pct').textContent = '–';
+            document.getElementById('left-confidence-interval').textContent = 'The advisor needs the server';
+            document.getElementById('left-rec-action').textContent = 'No advice right now';
+            document.getElementById('left-rec-desc').textContent = 'The server did not answer. You can keep playing.';
+            ['left-ranked-list', 'left-route-steps', 'left-route-summary', 'left-route-condition', 'left-opp-dangerous', 'left-opp-counter', 'left-math-formula', 'left-math-ev'].forEach(id => {
+                const box = document.getElementById(id);
+                if (box) box.textContent = '';
+            });
         }
 
         async function fetchStrategicAiAnalysis(mode = 'FAST') {
             if (!CURRENT_MATCH_STATE || CURRENT_MATCH_STATE.winner) return;
             const btn = document.getElementById('btn-compute-winning-route');
             if (btn) {
-                btn.innerHTML = '⏳ COMPUTING ROUTE...';
+                btn.innerHTML = '⏳ WORKING...';
                 btn.disabled = true;
             }
 
             try {
-                const pAct = (CURRENT_MATCH_STATE.player && (CURRENT_MATCH_STATE.player.active_spot || CURRENT_MATCH_STATE.player.active_pokemon)) || { name: 'Active Pokémon', current_hp: 70, max_hp: 70, attached_energy: [] };
-                const oppAct = (CURRENT_MATCH_STATE.opponent && (CURRENT_MATCH_STATE.opponent.active_spot || CURRENT_MATCH_STATE.opponent.active_pokemon)) || { name: 'Opponent Active', current_hp: 70, max_hp: 70, attached_energy: [] };
-                const pDeckCount = (CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.deck_count !== undefined) ? CURRENT_MATCH_STATE.player.deck_count : ((CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.deck) || []).length;
-                const oppDeckCount = (CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.deck_count !== undefined) ? CURRENT_MATCH_STATE.opponent.deck_count : ((CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.deck) || []).length;
-                const oppHandCount = (CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.hand_count !== undefined) ? CURRENT_MATCH_STATE.opponent.hand_count : ((CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.hand) || []).length;
-
-                const payload = {
-                    game_state: {
-                        turn_number: CURRENT_MATCH_STATE.turn_number || 1,
-                        is_player_turn: CURRENT_MATCH_STATE.is_player_turn,
-                        player: {
-                            active_spot: {
-                                name: pAct.name || 'Active',
-                                current_hp: pAct.current_hp || 70,
-                                max_hp: pAct.max_hp || 70,
-                                attached_energy: pAct.attached_energy || []
-                            },
-                            active_pokemon: {
-                                name: pAct.name || 'Active',
-                                current_hp: pAct.current_hp || 70,
-                                max_hp: pAct.max_hp || 70,
-                                attached_energy: pAct.attached_energy || []
-                            },
-                            bench: ((CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.bench) || []).map(b => ({
-                                name: b.name,
-                                current_hp: b.current_hp,
-                                max_hp: b.max_hp,
-                                attached_energy: b.attached_energy || []
-                            })),
-                            hand: (CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.hand) || [],
-                            deck_count: pDeckCount,
-                            prizes_remaining: Math.max(1, 6 - ((CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.prizes_taken) || 0)),
-                            prizes_taken: (CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.prizes_taken) || 0
-                        },
-                        opponent: {
-                            active_spot: {
-                                name: oppAct.name || 'Opponent Active',
-                                current_hp: oppAct.current_hp || 70,
-                                max_hp: oppAct.max_hp || 70,
-                                attached_energy: oppAct.attached_energy || []
-                            },
-                            active_pokemon: {
-                                name: oppAct.name || 'Opponent Active',
-                                current_hp: oppAct.current_hp || 70,
-                                max_hp: oppAct.max_hp || 70,
-                                attached_energy: oppAct.attached_energy || []
-                            },
-                            bench: ((CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.bench) || []).map(b => ({
-                                name: b.name,
-                                current_hp: b.current_hp,
-                                max_hp: b.max_hp,
-                                attached_energy: b.attached_energy || []
-                            })),
-                            hand_count: oppHandCount,
-                            deck_count: oppDeckCount,
-                            prizes_remaining: Math.max(1, 6 - ((CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.prizes_taken) || 0)),
-                            prizes_taken: (CURRENT_MATCH_STATE.opponent && CURRENT_MATCH_STATE.opponent.prizes_taken) || 0
-                        }
-                    },
-                    mode: mode
-                };
-
-                const res = await fetch('/analyze', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                // The server knows the real match, so it also knows which cards are still in your deck
+                const res = await fetch('/api/v1/match/state', { headers: getMatchHeaders() });
 
                 if (res.ok) {
-                    const data = await res.json();
+                    const data = (await res.json()).ai_recommendation;
                     LAST_AI_REPORT = data;
                     CURRENT_ROUTE_STEP_INDEX = 0;
                     renderStrategicAiReport(data);
+                } else {
+                    showAdvisorOffline();
                 }
             } catch (err) {
-                console.warn("Notice: Online AI analysis fallback", err);
+                console.warn("Advisor not reachable", err);
+                showAdvisorOffline();
             } finally {
                 if (btn) {
-                    btn.innerHTML = '🧠 COMPUTE WINNING ROUTE';
+                    btn.innerHTML = '🧠 WORK OUT AGAIN';
                     btn.disabled = false;
                 }
             }
@@ -4493,19 +4413,26 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 activeStep = steps[CURRENT_ROUTE_STEP_INDEX];
             }
 
-            // 1. Live Match Win Rate & Confidence Interval
-            if (data.mathematical_analysis && data.mathematical_analysis.win_probability_after_pct) {
-                document.getElementById('left-win-pct').textContent = data.mathematical_analysis.win_probability_after_pct;
-            }
+            // 1. Chance to win and how much it varies between shuffles
+            document.getElementById('left-win-pct').textContent = data.current_win_probability_pct || '–';
             const confElem = document.getElementById('left-confidence-interval');
-            if (confElem && data.confidence) {
-                confElem.textContent = `95% CI: ${data.confidence.confidence_interval_95} • ${data.operational_mode || 'MCTS'} (${data.confidence.simulations_conducted || 30} sims)`;
+            if (confElem) {
+                confElem.textContent = data.confidence ? `Average of ${data.confidence.simulations_conducted} shuffles, ${data.confidence.confidence_interval_95}` :
+                    (data.setup_recommendation && data.setup_recommendation.samples ? `Each start tried in ${data.setup_recommendation.samples} shuffles` : '');
+                confElem.title = data.limits || '';
+            }
+            if (!wr) {
+                document.getElementById('left-route-steps').innerHTML = '';
+                document.getElementById('left-route-summary').textContent = data.status === 'setup' ? 'Choose your starting Pokémon first.' : 'No plan needed.';
+                document.getElementById('left-route-turns').textContent = '–';
+                document.getElementById('left-route-condition').textContent = '';
+                document.getElementById('left-ranked-list').innerHTML = '';
             }
 
             // 2. Best Move & Why (Dynamically reflects active step)
             if (activeStep) {
                 document.getElementById('left-rec-action').textContent = `Step ${activeStep.step}: ${activeStep.action}`;
-                document.getElementById('left-rec-desc').textContent = activeStep.strategic_impact || data.why || 'Execute recommended sequence to maintain route victory.';
+                document.getElementById('left-rec-desc').textContent = activeStep.strategic_impact || data.why || '';
             } else if (data.best_move) {
                 document.getElementById('left-rec-action').textContent = data.best_move;
                 if (data.why) {
@@ -4517,11 +4444,11 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             if (wr) {
                 const turnsBadge = document.getElementById('left-route-turns');
                 if (turnsBadge) {
-                    turnsBadge.textContent = `${wr.estimated_turns_to_victory || 3} TURNS`;
+                    turnsBadge.textContent = `${steps.length} STEP${steps.length === 1 ? '' : 'S'}`;
                 }
                 const sumElem = document.getElementById('left-route-summary');
                 if (sumElem) {
-                    sumElem.textContent = wr.summary || `Winning Route to Victory (${wr.target_prizes_total || 6} Prizes)`;
+                    sumElem.textContent = wr.summary || '';
                 }
                 const stepsElem = document.getElementById('left-route-steps');
                 if (stepsElem && wr.steps) {
@@ -4530,21 +4457,21 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                             return `
                                 <div style="background:rgba(34, 211, 238,0.08); border-left:3px solid var(--neon-green); padding:4px 8px; border-radius:3px; opacity:0.8;">
                                     <div style="font-weight:700; color:var(--neon-green);">Step ${s.step}: [COMPLETED ✅] <span style="text-decoration:line-through; color:var(--text-dim);">${s.action}</span></div>
-                                    <div style="color:var(--text-dim); font-size:0.65rem;">Phase: ${s.phase} &bull; Action executed</div>
+                                    <div style="color:var(--text-dim); font-size:0.65rem;">Done</div>
                                 </div>
                             `;
                         } else if (idx === CURRENT_ROUTE_STEP_INDEX) {
                             return `
                                 <div style="background:rgba(34, 211, 238,0.18); border-left:3px solid var(--neon-cyan); padding:5px 8px; border-radius:3px; box-shadow:0 0 10px rgba(34, 211, 238,0.25);">
                                     <div style="font-weight:800; color:#fff;">Step ${s.step}: [CURRENT STEP ⚡] <span style="color:var(--neon-cyan); font-weight:800;">${s.action}</span></div>
-                                    <div style="color:var(--text-glow); font-size:0.65rem;">Phase: ${s.phase} &bull; Prizes: +${s.prizes_gained} (${s.remaining_needed} left)</div>
+                                    <div style="color:var(--text-glow); font-size:0.65rem;">${s.prizes_gained ? `Takes ${s.prizes_gained} Prize, ${s.remaining_needed} to go` : `${s.remaining_needed} Prizes to go`}</div>
                                 </div>
                             `;
                         } else {
                             return `
                                 <div style="background:rgba(255,255,255,0.03); border-left:3px solid var(--text-dim); padding:4px 8px; border-radius:3px; opacity:0.7;">
                                     <div style="font-weight:600; color:var(--text-dim);">Step ${s.step}: [UPCOMING ⏳] <span style="color:#cbd5e1;">${s.action}</span></div>
-                                    <div style="color:var(--text-dim); font-size:0.65rem;">Phase: ${s.phase} &bull; Prizes: +${s.prizes_gained} (${s.remaining_needed} left)</div>
+                                    <div style="color:var(--text-dim); font-size:0.65rem;">${s.prizes_gained ? `Takes ${s.prizes_gained} Prize, ${s.remaining_needed} to go` : `${s.remaining_needed} Prizes to go`}</div>
                                 </div>
                             `;
                         }
@@ -4552,20 +4479,18 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 }
                 const condElem = document.getElementById('left-route-condition');
                 if (condElem && wr.key_condition) {
-                    condElem.textContent = `💡 Key: ${wr.key_condition}`;
+                    condElem.textContent = wr.key_condition;
                 }
             }
 
             // 4. Top Ranked Plays with Deltas
             const rankedListElem = document.getElementById('left-ranked-list');
-            if (rankedListElem) {
-                let html = `<div>1. ${data.best_move} &bull; <span style="color:var(--neon-green); font-weight:800;">${data.mathematical_analysis ? data.mathematical_analysis.win_probability_after_pct : '--'}</span></div>`;
-                if (data.alternative_moves && data.alternative_moves.length > 0) {
-                    data.alternative_moves.slice(0, 3).forEach(alt => {
-                        html += `<div>${alt.rank}. ${alt.action_name} &bull; <span style="color:#f87171; font-weight:700;">${alt.win_probability_pct} (${alt.delta_str})</span></div>`;
-                    });
-                }
-                rankedListElem.innerHTML = html;
+            if (rankedListElem && data.alternative_moves) {
+                const better = data.alternative_moves.some(alt => alt.delta_percentage_points > 0);
+                rankedListElem.innerHTML = data.alternative_moves.slice(0, 4).map(alt =>
+                    `<div>${alt.action_name} &bull; <span style="color:#cbd5e1; font-weight:700;">${alt.win_probability_pct} (${alt.delta_str})</span></div>`).join('') +
+                    (better ? '<div style="color:var(--text-dim);">Small differences are chance, so the simple move comes first.</div>' : '') ||
+                    '<div>There is no other legal move.</div>';
             }
 
             // 5. Predicted Opponent Counter & Response
@@ -4576,7 +4501,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     oppDangElem.textContent = `${data.most_dangerous_response.description} (${data.most_dangerous_response.probability})`;
                 }
                 if (oppCountElem) {
-                    oppCountElem.textContent = `Counter-strategy: ${data.most_dangerous_response.best_counter_move}`;
+                    oppCountElem.textContent = data.most_dangerous_response.best_counter_move;
                 }
             }
 
@@ -4585,150 +4510,55 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             const mathEvElem = document.getElementById('left-math-ev');
             if (data.mathematical_calculations) {
                 if (mathFormElem) {
-                    mathFormElem.textContent = data.mathematical_calculations.formula || 'Damage = Base * Type Multiplier (+50% Adv / -50% Disadv / Normal)';
+                    mathFormElem.textContent = data.mathematical_calculations.formula || '–';
                 }
                 if (mathEvElem) {
-                    const ev = data.mathematical_calculations.expected_value_ev;
                     const ko = data.mathematical_calculations.knockout_probability_pct;
-                    const risk = data.risk_assessment ? data.risk_assessment.risk_level : 'LOW';
-                    mathEvElem.textContent = `EV: ${ev >= 0 ? '+' : ''}${ev} • KO Chance: ${ko} • Risk: ${risk}`;
+                    const risk = data.risk_assessment ? data.risk_assessment.risk_level.toLowerCase() : '–';
+                    mathEvElem.textContent = `Knocks out: ${ko} • Risk for your Active Pokémon: ${risk}`;
                 }
             }
         }
 
         async function executeAiRecommendation() {
             if (!CURRENT_MATCH_STATE || !CURRENT_MATCH_STATE.is_player_turn || IS_AI_PROCESSING || CURRENT_MATCH_STATE.winner) return;
-
-            function getHandCardName(card) {
-                if (!card) return null;
-                if (typeof card === 'string') return card;
-                return card.name || card.card_name || card.card_id || String(card);
+            if (CURRENT_MATCH_STATE.phase === 'SETUP') {
+                await applyAiSetupRecommendation();
+                return;
             }
-
-            // Sequential Winning Route Step Execution: Strictly 1 step per click!
-            if (LAST_AI_REPORT && LAST_AI_REPORT.winning_route && LAST_AI_REPORT.winning_route.steps) {
-                const steps = LAST_AI_REPORT.winning_route.steps;
-
-                // Auto-advance if an energy attachment step is already satisfied
-                while (CURRENT_ROUTE_STEP_INDEX < steps.length && 
-                       steps[CURRENT_ROUTE_STEP_INDEX].action_type === 'ATTACH_ENERGY' && 
-                       CURRENT_MATCH_STATE.energy_attached_this_turn) {
-                    CURRENT_ROUTE_STEP_INDEX++;
-                }
-
-                if (CURRENT_ROUTE_STEP_INDEX < steps.length) {
-                    const step = steps[CURRENT_ROUTE_STEP_INDEX];
-                    const actType = (step.action_type || '').toUpperCase();
-                    const pHand = CURRENT_MATCH_STATE.player.hand || [];
-
-                    // 1. PLAY_ITEM / PLAY_SUPPORTER (One step)
-                    if (actType === 'PLAY_ITEM' || actType === 'PLAY_SUPPORTER' || actType.startsWith('PLAY_')) {
-                        const targetCard = step.card_name;
-                        let cardToPlay = pHand.find(c => {
-                            const cn = getHandCardName(c);
-                            if (targetCard && cn && cn.toLowerCase() === targetCard.toLowerCase()) return true;
-                            const meta = getCardMeta(c);
-                            const stype = (meta.card_type || meta.supertype || '').toLowerCase();
-                            return stype.includes('trainer') || stype.includes('item') || stype.includes('supporter') ||
-                                   (cn && (cn.toLowerCase().includes('potion') || cn.toLowerCase().includes('research') || cn.toLowerCase().includes('ball') ||
-                                           cn.toLowerCase().includes('switch') || cn.toLowerCase().includes('rope') || cn.toLowerCase().includes('boss')));
-                        });
-
-                        const prevIdx = CURRENT_ROUTE_STEP_INDEX;
-                        if (cardToPlay) {
-                            const cname = getHandCardName(cardToPlay);
-                            await matchPlayCard(cname);
-                        } else {
-                            CURRENT_MATCH_STATE.match_log.push(`⚡ Executed hand power: ${step.action}.`);
-                        }
-                        if (CURRENT_ROUTE_STEP_INDEX === prevIdx) {
-                            CURRENT_ROUTE_STEP_INDEX++;
-                        }
-                        updateMatchView(CURRENT_MATCH_STATE);
-                        renderStrategicAiReport(LAST_AI_REPORT);
-                        return; // Return immediately: only 1 step executed!
-                    }
-
-                    // 2. EVOLVE_POKEMON (One step)
-                    if (actType === 'EVOLVE_POKEMON') {
-                        const targetCard = step.card_name;
-                        let cardToPlay = pHand.find(c => {
-                            const cn = getHandCardName(c);
-                            if (targetCard && cn && cn.toLowerCase() === targetCard.toLowerCase()) return true;
-                            const meta = getCardMeta(c);
-                            return (meta.stage === 'Stage 1' || meta.stage === 'Stage 2');
-                        });
-
-                        const prevIdx = CURRENT_ROUTE_STEP_INDEX;
-                        if (cardToPlay) {
-                            const cname = getHandCardName(cardToPlay);
-                            await matchPlayCard(cname, 'active');
-                        } else {
-                            CURRENT_MATCH_STATE.match_log.push(`⚡ Executed hand power: ${step.action}.`);
-                        }
-                        if (CURRENT_ROUTE_STEP_INDEX === prevIdx) {
-                            CURRENT_ROUTE_STEP_INDEX++;
-                        }
-                        updateMatchView(CURRENT_MATCH_STATE);
-                        renderStrategicAiReport(LAST_AI_REPORT);
-                        return; // Return immediately: only 1 step executed!
-                    }
-
-                    // 3. BENCH_POKEMON (One step)
-                    if (actType === 'BENCH_POKEMON' || actType === 'PLAY_BASIC') {
-                        const targetCard = step.card_name;
-                        let cardToPlay = pHand.find(c => {
-                            const cn = getHandCardName(c);
-                            if (targetCard && cn && cn.toLowerCase() === targetCard.toLowerCase()) return true;
-                            return isBasicPokemon(getCardMeta(c));
-                        });
-
-                        const prevIdx = CURRENT_ROUTE_STEP_INDEX;
-                        if (cardToPlay) {
-                            const cname = getHandCardName(cardToPlay);
-                            await matchPlayCard(cname, 'bench');
-                        } else {
-                            CURRENT_MATCH_STATE.match_log.push(`⚡ Executed hand power: ${step.action}.`);
-                        }
-                        if (CURRENT_ROUTE_STEP_INDEX === prevIdx) {
-                            CURRENT_ROUTE_STEP_INDEX++;
-                        }
-                        updateMatchView(CURRENT_MATCH_STATE);
-                        renderStrategicAiReport(LAST_AI_REPORT);
-                        return; // Return immediately: only 1 step executed!
-                    }
-
-                    // 4. ATTACH_ENERGY (One step)
-                    if (actType === 'ATTACH_ENERGY') {
-                        const prevIdx = CURRENT_ROUTE_STEP_INDEX;
-                        const target = step.target_pokemon || 'active';
-                        await promptAddEnergyDirect(target);
-                        if (CURRENT_ROUTE_STEP_INDEX === prevIdx) {
-                            CURRENT_ROUTE_STEP_INDEX++;
-                        }
-                        updateMatchView(CURRENT_MATCH_STATE);
-                        renderStrategicAiReport(LAST_AI_REPORT);
-                        return; // Return immediately: only 1 step executed!
-                    }
-
-                    // 5. ATTACK (Turn Finisher)
-                    if (actType === 'ATTACK') {
-                        CURRENT_ROUTE_STEP_INDEX++;
-                        const atkName = step.attack_name || "Strike";
-                        const dmg = step.damage || 40;
-                        await matchAttack(atkName, dmg);
-                        return; // Turn concludes
-                    }
-                }
+            const route = LAST_AI_REPORT && LAST_AI_REPORT.winning_route;
+            const step = route && route.steps && route.steps[CURRENT_ROUTE_STEP_INDEX];
+            const action = step ? step.engine_action : null;
+            if (!action) {
+                await fetchStrategicAiAnalysis('BALANCED');
+                return;
             }
-
-            // Fallback: Primary attack
-            if (CURRENT_MATCH_STATE.player && CURRENT_MATCH_STATE.player.active_spot) {
-                const meta = getCardMeta(CURRENT_MATCH_STATE.player.active_spot.name);
-                const atk = (meta.attacks && meta.attacks[0]) ? meta.attacks[0] : { name: "Strike", base_damage: 40 };
-                await matchAttack(atk.name, atk.base_damage || 40);
+            // One step for each click. The server answers with a new plan for the new position.
+            const button = document.getElementById('btn-execute-ai');
+            button.disabled = true;
+            try {
+                if (action.action_type === 'DRAW_CARD') await claimRandomDeckCard();
+                else if (action.action_type === 'RETREAT') await executeRetreatSwitch(benchPosition(action.bench_slot));
+                else if (action.action_type === 'PROMOTE_ACTIVE') await executeKnockoutPromotion(benchPosition(action.bench_slot));
+                else if (action.action_type === 'ATTACK') await matchAttack(action.attack_name, action.base_damage);
+                else if (action.action_type === 'END_TURN') await endPlayerTurn();
+                else await matchPlayCard(action.card_name, pageTarget(action.target) || (action.action_type === 'PLAY_BASIC_POKEMON_TO_BENCH' ? 'bench' : 'active'));
+            } finally {
+                button.disabled = false;
             }
         }
+
+        // The server counts the three Bench places (a place can be empty), the page lists only the Pokémon that are there.
+        function benchSlots() {
+            const me = (CURRENT_MATCH_STATE && CURRENT_MATCH_STATE.player) || {};
+            return (me.bench_slots || me.bench || []).map((b, i) => (b ? i : -1)).filter(i => i >= 0);
+        }
+        function pageTarget(target) {
+            const found = /^bench_(\\d)$/.exec(String(target || ''));
+            return found ? `bench_${benchPosition(Number(found[1]))}` : target;
+        }
+        function benchPosition(slot) { return Math.max(0, benchSlots().indexOf(slot)); }
+        function benchSlot(position) { const slots = benchSlots(); return position < slots.length ? slots[position] : position; }
 
         // ================= 7. PACK HISTORY =================
         async function loadPackHistory() {
@@ -4767,51 +4597,64 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
 
         // ================= 8. META PRESETS =================
-        function renderDeckBuilderPreview(deckId) {
-            const container = document.getElementById('deck-preview-cards');
-            if (!container) return;
+        let META_DECKS = null;
 
-            let cards = [];
-            if (deckId === 'miraidon-ex-regieleki') {
-                cards = [
-                    { name: "Miraidon ex", type: "Pokémon", count: 3 },
-                    { name: "Iron Hands ex", type: "Pokémon", count: 2 },
-                    { name: "Zapdos", type: "Pokémon", count: 2 },
-                    { name: "Electric Generator", type: "Trainer", count: 4 },
-                    { name: "Professor's Research", type: "Trainer", count: 4 },
-                    { name: "Boss's Orders", type: "Trainer", count: 3 },
-                    { name: "Basic Lightning Energy", type: "Energy", count: 18 }
-                ];
-            } else if (deckId === 'gardevoir-ex') {
-                cards = [
-                    { name: "Gardevoir ex", type: "Pokémon", count: 3 },
-                    { name: "Ralts", type: "Pokémon", count: 4 },
-                    { name: "Kirlia", type: "Pokémon", count: 4 },
-                    { name: "Rare Candy", type: "Trainer", count: 4 },
-                    { name: "Iono", type: "Trainer", count: 4 },
-                    { name: "Basic Psychic Energy", type: "Energy", count: 16 }
-                ];
-            } else {
-                cards = [
-                    { name: "Charizard ex", type: "Pokémon", count: 3 },
-                    { name: "Charmander", type: "Pokémon", count: 4 },
-                    { name: "Charmeleon", type: "Pokémon", count: 2 },
-                    { name: "Pidgeot ex", type: "Pokémon", count: 2 },
-                    { name: "Rare Candy", type: "Trainer", count: 4 },
-                    { name: "Arven", type: "Trainer", count: 4 },
-                    { name: "Basic Fire Energy", type: "Energy", count: 16 }
-                ];
-            }
-
-            container.innerHTML = cards.map(c => `
+        function renderDeckList(title, cards) {
+            document.getElementById('deck-preview-title').textContent = title;
+            document.getElementById('deck-preview-cards').innerHTML = cards.map(c => `
                 <div style="background:rgba(13,22,44,0.85); border:1px solid rgba(34, 211, 238,0.2); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
                         <b style="color:#fff; font-size:0.85rem;">${c.name}</b>
-                        <div style="font-size:0.68rem; color:var(--text-dim);">${c.type}</div>
+                        <div style="font-size:0.68rem; color:var(--text-dim);">${c.supertype || ''}</div>
                     </div>
                     <span class="cyber-badge" style="font-size:0.7rem; padding:2px 6px;">×${c.count}</span>
                 </div>
             `).join('');
+        }
+
+        async function loadMetaDecks() {
+            const source = document.getElementById('meta-source');
+            if (META_DECKS) return;
+            try {
+                const res = await fetch('/api/v1/meta/decks');
+                if (!res.ok) throw new Error(res.status);
+                META_DECKS = await res.json();
+            } catch (err) {
+                source.textContent = 'The tournament decks could not be loaded. Please try again.';
+                return;
+            }
+            source.innerHTML = `${META_DECKS.format}, ${META_DECKS.updated_at}. Share of tournament points: <a href="${META_DECKS.share_source}" target="_blank" rel="noopener" style="color:var(--neon-cyan);">Limitless TCG</a>. Lists: <a href="${META_DECKS.list_source}" target="_blank" rel="noopener" style="color:var(--neon-cyan);">${META_DECKS.event}</a>.`;
+            document.getElementById('meta-deck-buttons').innerHTML = META_DECKS.archetypes.map((d, i) =>
+                `<button class="btn-cyber-sm" onclick="renderDeckBuilderPreview(${i})">${d.name} &bull; ${(d.meta_share * 100).toFixed(1)}%</button>`).join('');
+            const names = [...new Set((ALL_CARDS_LIST || []).map(c => c.name).filter(Boolean))].sort();
+            document.getElementById('complete-card-names').innerHTML = names.map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+            renderDeckBuilderPreview(0);
+        }
+
+        function renderDeckBuilderPreview(index) {
+            const deck = META_DECKS && META_DECKS.archetypes[index];
+            if (deck) renderDeckList(`${deck.name}: list that finished ${deck.best_place}. at the event (60 cards)`, deck.core_cards);
+        }
+
+        async function completeDeck(event) {
+            event.preventDefault();
+            const name = document.getElementById('complete-card').value.trim();
+            const title = document.getElementById('deck-preview-title');
+            title.textContent = 'Building...';
+            try {
+                const res = await fetch('/api/v1/optimize-deck', { method: 'POST', headers: getMatchHeaders(), body: JSON.stringify({ seed_cards: [{ name: name, count: 3 }] }) });
+                if (!res.ok) throw new Error(res.status);
+                const data = await res.json();
+                if (!data.deck_list.some(c => c.added < c.count)) {
+                    title.textContent = `"${name}" is not in the card list.`;
+                    document.getElementById('deck-preview-cards').innerHTML = '';
+                    return;
+                }
+                const basis = data.similar_decks.length ? `Built like ${data.archetype} decks of ${data.learned_from.event} (${data.learned_from.decks} decks studied).` : '';
+                renderDeckList(`${data.total_cards} cards around ${name}. ${basis} ${data.notes.join(' ')}`, data.deck_list);
+            } catch (err) {
+                title.textContent = 'The deck could not be built. Please try again.';
+            }
         }
 
         // --- INIT ON LOAD ---

@@ -1,61 +1,2093 @@
 {
-  "format": "Standard (Scarlet & Violet Regulation F-G-H)",
-  "updated_at": "2026-08-29",
-  "archetypes": [
+ "format": "Standard (TEF-DLR)",
+ "updated_at": "2026-12-23",
+ "share_source": "https://limitlesstcg.com/decks",
+ "list_source": "https://limitlesstcg.com/tournaments/587/decklists",
+ "event": "Regional Championship Las Vegas, 3 December 2026",
+ "archetypes": [
+  {
+   "archetype_id": "dragapult-ex",
+   "name": "Dragapult ex",
+   "meta_share": 0.3302,
+   "decks_in_dataset": 159,
+   "best_place": 7,
+   "core_cards": [
     {
-      "archetype_id": "charizard-ex-pidgeot",
-      "name": "Charizard ex / Pidgeot ex",
-      "tier": "Tier 1",
-      "meta_share": 0.22,
-      "primary_type": "Darkness",
-      "core_cards": [
-        {"card_id": "sv3-125", "count": 3, "name": "Charizard ex"},
-        {"card_id": "sv3-26", "count": 4, "name": "Charmander"},
-        {"card_id": "sv3-27", "count": 1, "name": "Charmeleon"},
-        {"card_id": "sv3-164", "count": 2, "name": "Pidgeot ex"},
-        {"card_id": "sv3-162", "count": 2, "name": "Pidgey"},
-        {"card_id": "sv2-93", "count": 1, "name": "Radiant Greninja"},
-        {"card_id": "sv1-191", "count": 4, "name": "Rare Candy"},
-        {"card_id": "sv1-196", "count": 4, "name": "Ultra Ball"},
-        {"card_id": "sv1-181", "count": 4, "name": "Nest Ball"},
-        {"card_id": "sv1-166", "count": 3, "name": "Arven"},
-        {"card_id": "sv2-185", "count": 3, "name": "Iono"},
-        {"card_id": "sv1-189", "count": 2, "name": "Professor's Research"},
-        {"card_id": "sv5-144", "count": 1, "name": "Prime Catcher"},
-        {"card_id": "sv1-167", "count": 2, "name": "Artazon"},
-        {"card_id": "sve-2", "count": 6, "name": "Basic Fire Energy"}
-      ],
-      "matchups": {
-        "miraidon-ex": 0.58,
-        "gardevoir-ex": 0.54,
-        "lost-zone-box": 0.48,
-        "lugia-vstar": 0.56,
-        "mirror": 0.50
-      }
+     "card_id": "119",
+     "count": 4,
+     "name": "Dreepy"
     },
     {
-      "archetype_id": "miraidon-ex",
-      "name": "Miraidon ex / Iron Hands",
-      "tier": "Tier 1",
-      "meta_share": 0.18,
-      "primary_type": "Lightning",
-      "core_cards": [
-        {"card_id": "sv1-86", "count": 3, "name": "Miraidon ex"},
-        {"card_id": "sv4-70", "count": 2, "name": "Iron Hands ex"},
-        {"card_id": "sv1-196", "count": 4, "name": "Ultra Ball"},
-        {"card_id": "sv1-181", "count": 4, "name": "Nest Ball"},
-        {"card_id": "sv1-189", "count": 4, "name": "Professor's Research"},
-        {"card_id": "sv2-185", "count": 3, "name": "Iono"},
-        {"card_id": "sv5-144", "count": 1, "name": "Prime Catcher"},
-        {"card_id": "sve-4", "count": 14, "name": "Basic Lightning Energy"}
-      ],
-      "matchups": {
-        "charizard-ex-pidgeot": 0.42,
-        "gardevoir-ex": 0.49,
-        "lost-zone-box": 0.61,
-        "lugia-vstar": 0.65,
-        "mirror": 0.50
-      }
+     "card_id": "120",
+     "count": 4,
+     "name": "Drakloak"
+    },
+    {
+     "card_id": "121",
+     "count": 3,
+     "name": "Dragapult ex"
+    },
+    {
+     "card_id": "235",
+     "count": 2,
+     "name": "Budew"
+    },
+    {
+     "card_id": "112",
+     "count": 2,
+     "name": "Munkidori"
+    },
+    {
+     "card_id": "65",
+     "count": 1,
+     "name": "Dunsparce"
+    },
+    {
+     "card_id": "66",
+     "count": 1,
+     "name": "Dudunsparce"
+    },
+    {
+     "card_id": "306",
+     "count": 1,
+     "name": "Dudunsparce ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1198",
+     "count": 2,
+     "name": "Crispin"
+    },
+    {
+     "card_id": "1240",
+     "count": 1,
+     "name": "Rosa's Encouragement"
+    },
+    {
+     "card_id": "1213",
+     "count": 1,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1086",
+     "count": 4,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1120",
+     "count": 4,
+     "name": "Crushing Hammer"
+    },
+    {
+     "card_id": "1121",
+     "count": 3,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1097",
+     "count": 2,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1080",
+     "count": 1,
+     "name": "Unfair Stamp"
+    },
+    {
+     "card_id": "1260",
+     "count": 2,
+     "name": "Risky Ruins"
+    },
+    {
+     "card_id": "5",
+     "count": 3,
+     "name": "Psychic Energy"
+    },
+    {
+     "card_id": "2",
+     "count": 3,
+     "name": "Fire Energy"
+    },
+    {
+     "card_id": "7",
+     "count": 3,
+     "name": "Darkness Energy"
     }
-  ]
+   ]
+  },
+  {
+   "archetype_id": "basic-box",
+   "name": "Basic Box",
+   "meta_share": 0.1183,
+   "decks_in_dataset": 62,
+   "best_place": 1,
+   "core_cards": [
+    {
+     "card_id": "756",
+     "count": 4,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 3,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "272",
+     "count": 2,
+     "name": "Lillie's Clefairy ex"
+    },
+    {
+     "card_id": "184",
+     "count": 2,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "96",
+     "count": 2,
+     "name": "Teal Mask Ogerpon ex"
+    },
+    {
+     "card_id": "75",
+     "count": 1,
+     "name": "Iron Leaves ex"
+    },
+    {
+     "card_id": "978",
+     "count": 1,
+     "name": "Passimian"
+    },
+    {
+     "card_id": "209",
+     "count": 1,
+     "name": "Chien-Pao"
+    },
+    {
+     "card_id": "108",
+     "count": 1,
+     "name": "Wellspring Mask Ogerpon ex"
+    },
+    {
+     "card_id": "63",
+     "count": 1,
+     "name": "Raging Bolt ex"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1651",
+     "count": 1,
+     "name": "Talonflame ex"
+    },
+    {
+     "card_id": "1198",
+     "count": 4,
+     "name": "Crispin"
+    },
+    {
+     "card_id": "1205",
+     "count": 2,
+     "name": "Cyrano"
+    },
+    {
+     "card_id": "1182",
+     "count": 2,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1188",
+     "count": 1,
+     "name": "Ciphermaniac's Codebreaking"
+    },
+    {
+     "card_id": "1213",
+     "count": 1,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1116",
+     "count": 4,
+     "name": "Energy Switch"
+    },
+    {
+     "card_id": "1097",
+     "count": 2,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1098",
+     "count": 1,
+     "name": "Glass Trumpet"
+    },
+    {
+     "card_id": "1080",
+     "count": 1,
+     "name": "Unfair Stamp"
+    },
+    {
+     "card_id": "1172",
+     "count": 1,
+     "name": "Lillie's Pearl"
+    },
+    {
+     "card_id": "1250",
+     "count": 3,
+     "name": "Area Zero Underdepths"
+    },
+    {
+     "card_id": "1",
+     "count": 6,
+     "name": "Grass Energy"
+    },
+    {
+     "card_id": "5",
+     "count": 3,
+     "name": "Psychic Energy"
+    },
+    {
+     "card_id": "6",
+     "count": 2,
+     "name": "Fighting Energy"
+    },
+    {
+     "card_id": "4",
+     "count": 2,
+     "name": "Lightning Energy"
+    },
+    {
+     "card_id": "3",
+     "count": 1,
+     "name": "Water Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "slowking-seek-inspiration",
+   "name": "Slowking Seek Inspiration",
+   "meta_share": 0.0741,
+   "decks_in_dataset": 31,
+   "best_place": 6,
+   "core_cards": [
+    {
+     "card_id": "162",
+     "count": 3,
+     "name": "Slowpoke"
+    },
+    {
+     "card_id": "163",
+     "count": 3,
+     "name": "Slowking"
+    },
+    {
+     "card_id": "756",
+     "count": 3,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "184",
+     "count": 2,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "144",
+     "count": 2,
+     "name": "Kyurem"
+    },
+    {
+     "card_id": "1328",
+     "count": 1,
+     "name": "Metagross"
+    },
+    {
+     "card_id": "1394",
+     "count": 1,
+     "name": "Annihilape"
+    },
+    {
+     "card_id": "1061",
+     "count": 1,
+     "name": "Drapion"
+    },
+    {
+     "card_id": "112",
+     "count": 1,
+     "name": "Munkidori"
+    },
+    {
+     "card_id": "272",
+     "count": 1,
+     "name": "Lillie's Clefairy ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "377",
+     "count": 1,
+     "name": "Zeraora"
+    },
+    {
+     "card_id": "1502",
+     "count": 1,
+     "name": "Mew ex"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1188",
+     "count": 3,
+     "name": "Ciphermaniac's Codebreaking"
+    },
+    {
+     "card_id": "1198",
+     "count": 1,
+     "name": "Crispin"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1152",
+     "count": 3,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1097",
+     "count": 3,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1146",
+     "count": 3,
+     "name": "Wondrous Patch"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1092",
+     "count": 1,
+     "name": "Secret Box"
+    },
+    {
+     "card_id": "1163",
+     "count": 1,
+     "name": "Powerglass"
+    },
+    {
+     "card_id": "1248",
+     "count": 4,
+     "name": "Academy at Night"
+    },
+    {
+     "card_id": "19",
+     "count": 4,
+     "name": "Telepathic Psychic Energy"
+    },
+    {
+     "card_id": "5",
+     "count": 3,
+     "name": "Psychic Energy"
+    },
+    {
+     "card_id": "7",
+     "count": 2,
+     "name": "Darkness Energy"
+    },
+    {
+     "card_id": "9",
+     "count": 1,
+     "name": "Boomerang Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "ns-zoroark-ex",
+   "name": "N's Zoroark ex",
+   "meta_share": 0.0723,
+   "decks_in_dataset": 38,
+   "best_place": 2,
+   "core_cards": [
+    {
+     "card_id": "292",
+     "count": 4,
+     "name": "N's Zorua"
+    },
+    {
+     "card_id": "293",
+     "count": 4,
+     "name": "N's Zoroark ex"
+    },
+    {
+     "card_id": "112",
+     "count": 2,
+     "name": "Munkidori"
+    },
+    {
+     "card_id": "141",
+     "count": 2,
+     "name": "Pecharunt ex"
+    },
+    {
+     "card_id": "906",
+     "count": 2,
+     "name": "N's Zekrom"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "235",
+     "count": 1,
+     "name": "Budew"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1195",
+     "count": 1,
+     "name": "Janine's Secret Art"
+    },
+    {
+     "card_id": "1211",
+     "count": 1,
+     "name": "Black Belt's Training"
+    },
+    {
+     "card_id": "1213",
+     "count": 1,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1205",
+     "count": 1,
+     "name": "Cyrano"
+    },
+    {
+     "card_id": "1113",
+     "count": 4,
+     "name": "N's PP Up"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1086",
+     "count": 4,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1152",
+     "count": 2,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1097",
+     "count": 2,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1092",
+     "count": 1,
+     "name": "Secret Box"
+    },
+    {
+     "card_id": "1349",
+     "count": 1,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1162",
+     "count": 2,
+     "name": "Binding Mochi"
+    },
+    {
+     "card_id": "1256",
+     "count": 2,
+     "name": "Team Rocket's Watchtower"
+    },
+    {
+     "card_id": "1253",
+     "count": 1,
+     "name": "N's Castle"
+    },
+    {
+     "card_id": "1252",
+     "count": 1,
+     "name": "Gravity Mountain"
+    },
+    {
+     "card_id": "7",
+     "count": 8,
+     "name": "Darkness Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "mega-excadrill-ex",
+   "name": "Mega Excadrill ex",
+   "meta_share": 0.0633,
+   "decks_in_dataset": 28,
+   "best_place": 5,
+   "core_cards": [
+    {
+     "card_id": "85",
+     "count": 4,
+     "name": "Beldum"
+    },
+    {
+     "card_id": "86",
+     "count": 4,
+     "name": "Metang"
+    },
+    {
+     "card_id": "1328",
+     "count": 2,
+     "name": "Metagross"
+    },
+    {
+     "card_id": "1398",
+     "count": 2,
+     "name": "Drilbur"
+    },
+    {
+     "card_id": "1417",
+     "count": 2,
+     "name": "Mega Excadrill ex"
+    },
+    {
+     "card_id": "140",
+     "count": 2,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "547",
+     "count": 2,
+     "name": "Genesect ex"
+    },
+    {
+     "card_id": "343",
+     "count": 1,
+     "name": "Shaymin"
+    },
+    {
+     "card_id": "1219",
+     "count": 4,
+     "name": "Team Rocket's Petrel"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1210",
+     "count": 2,
+     "name": "Brock's Scouting"
+    },
+    {
+     "card_id": "1134",
+     "count": 4,
+     "name": "Team Rocket's Transceiver"
+    },
+    {
+     "card_id": "1349",
+     "count": 3,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1122",
+     "count": 2,
+     "name": "Pokégear 3.0"
+    },
+    {
+     "card_id": "1086",
+     "count": 1,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1126",
+     "count": 1,
+     "name": "Precious Trolley"
+    },
+    {
+     "card_id": "1139",
+     "count": 1,
+     "name": "Energy Recycler"
+    },
+    {
+     "card_id": "1256",
+     "count": 2,
+     "name": "Team Rocket's Watchtower"
+    },
+    {
+     "card_id": "1246",
+     "count": 1,
+     "name": "Jamming Tower"
+    },
+    {
+     "card_id": "1252",
+     "count": 1,
+     "name": "Gravity Mountain"
+    },
+    {
+     "card_id": "8",
+     "count": 16,
+     "name": "Metal Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "hydrapple-ex",
+   "name": "Hydrapple ex",
+   "meta_share": 0.0554,
+   "decks_in_dataset": 35,
+   "best_place": 16,
+   "core_cards": [
+    {
+     "card_id": "96",
+     "count": 4,
+     "name": "Teal Mask Ogerpon ex"
+    },
+    {
+     "card_id": "92",
+     "count": 2,
+     "name": "Applin"
+    },
+    {
+     "card_id": "93",
+     "count": 2,
+     "name": "Dipplin"
+    },
+    {
+     "card_id": "150",
+     "count": 2,
+     "name": "Hydrapple ex"
+    },
+    {
+     "card_id": "917",
+     "count": 2,
+     "name": "Chikorita"
+    },
+    {
+     "card_id": "709",
+     "count": 2,
+     "name": "Bayleef"
+    },
+    {
+     "card_id": "710",
+     "count": 2,
+     "name": "Meganium"
+    },
+    {
+     "card_id": "655",
+     "count": 2,
+     "name": "Celebi"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1213",
+     "count": 1,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1208",
+     "count": 1,
+     "name": "Iris's Fighting Spirit"
+    },
+    {
+     "card_id": "1094",
+     "count": 4,
+     "name": "Bug Catching Set"
+    },
+    {
+     "card_id": "1121",
+     "count": 3,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1097",
+     "count": 3,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1127",
+     "count": 1,
+     "name": "Tera Orb"
+    },
+    {
+     "card_id": "1080",
+     "count": 1,
+     "name": "Unfair Stamp"
+    },
+    {
+     "card_id": "1261",
+     "count": 3,
+     "name": "Forest of Vitality"
+    },
+    {
+     "card_id": "1",
+     "count": 16,
+     "name": "Grass Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "crustle-mysterious-rock-inn",
+   "name": "Crustle Mysterious Rock Inn",
+   "meta_share": 0.0494,
+   "decks_in_dataset": 25,
+   "best_place": 27,
+   "core_cards": [
+    {
+     "card_id": "756",
+     "count": 4,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "344",
+     "count": 3,
+     "name": "Dwebble"
+    },
+    {
+     "card_id": "345",
+     "count": 3,
+     "name": "Crustle"
+    },
+    {
+     "card_id": "1643",
+     "count": 1,
+     "name": "Azurill"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1219",
+     "count": 4,
+     "name": "Team Rocket's Petrel"
+    },
+    {
+     "card_id": "1182",
+     "count": 4,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1225",
+     "count": 3,
+     "name": "Hilda"
+    },
+    {
+     "card_id": "1186",
+     "count": 2,
+     "name": "Eri"
+    },
+    {
+     "card_id": "1197",
+     "count": 1,
+     "name": "Xerosic's Machinations"
+    },
+    {
+     "card_id": "1147",
+     "count": 4,
+     "name": "Jumbo Ice Cream"
+    },
+    {
+     "card_id": "1660",
+     "count": 4,
+     "name": "Tasty Rice Ball"
+    },
+    {
+     "card_id": "1122",
+     "count": 2,
+     "name": "Pokégear 3.0"
+    },
+    {
+     "card_id": "1086",
+     "count": 2,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1121",
+     "count": 1,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1174",
+     "count": 1,
+     "name": "Air Balloon"
+    },
+    {
+     "card_id": "1159",
+     "count": 1,
+     "name": "Hero's Cape"
+    },
+    {
+     "card_id": "1347",
+     "count": 1,
+     "name": "Prism Tower"
+    },
+    {
+     "card_id": "1245",
+     "count": 1,
+     "name": "Festival Grounds"
+    },
+    {
+     "card_id": "1267",
+     "count": 1,
+     "name": "Lumiose City"
+    },
+    {
+     "card_id": "11",
+     "count": 4,
+     "name": "Mist Energy"
+    },
+    {
+     "card_id": "14",
+     "count": 4,
+     "name": "Spiky Energy"
+    },
+    {
+     "card_id": "1663",
+     "count": 4,
+     "name": "Growing Grass Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "alakazam-powerful-hand",
+   "name": "Alakazam Powerful Hand",
+   "meta_share": 0.0415,
+   "decks_in_dataset": 24,
+   "best_place": 12,
+   "core_cards": [
+    {
+     "card_id": "131",
+     "count": 4,
+     "name": "Duskull"
+    },
+    {
+     "card_id": "132",
+     "count": 2,
+     "name": "Dusclops"
+    },
+    {
+     "card_id": "133",
+     "count": 2,
+     "name": "Dusknoir"
+    },
+    {
+     "card_id": "741",
+     "count": 3,
+     "name": "Abra"
+    },
+    {
+     "card_id": "109",
+     "count": 1,
+     "name": "Abra"
+    },
+    {
+     "card_id": "742",
+     "count": 4,
+     "name": "Kadabra"
+    },
+    {
+     "card_id": "743",
+     "count": 3,
+     "name": "Alakazam"
+    },
+    {
+     "card_id": "235",
+     "count": 2,
+     "name": "Budew"
+    },
+    {
+     "card_id": "343",
+     "count": 1,
+     "name": "Shaymin"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1225",
+     "count": 4,
+     "name": "Hilda"
+    },
+    {
+     "card_id": "1231",
+     "count": 4,
+     "name": "Dawn"
+    },
+    {
+     "card_id": "1430",
+     "count": 3,
+     "name": "Gwynn"
+    },
+    {
+     "card_id": "1182",
+     "count": 1,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1079",
+     "count": 4,
+     "name": "Rare Candy"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1086",
+     "count": 3,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1144",
+     "count": 3,
+     "name": "Strange Timepiece"
+    },
+    {
+     "card_id": "1349",
+     "count": 2,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1097",
+     "count": 2,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1129",
+     "count": 1,
+     "name": "Sacred Ash"
+    },
+    {
+     "card_id": "1088",
+     "count": 1,
+     "name": "Prime Catcher"
+    },
+    {
+     "card_id": "19",
+     "count": 4,
+     "name": "Telepathic Psychic Energy"
+    },
+    {
+     "card_id": "5",
+     "count": 1,
+     "name": "Psychic Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "festival-lead",
+   "name": "Festival Lead",
+   "meta_share": 0.0333,
+   "decks_in_dataset": 10,
+   "best_place": 52,
+   "core_cards": [
+    {
+     "card_id": "92",
+     "count": 2,
+     "name": "Applin"
+    },
+    {
+     "card_id": "42",
+     "count": 2,
+     "name": "Applin"
+    },
+    {
+     "card_id": "93",
+     "count": 3,
+     "name": "Dipplin"
+    },
+    {
+     "card_id": "89",
+     "count": 3,
+     "name": "Grookey"
+    },
+    {
+     "card_id": "90",
+     "count": 4,
+     "name": "Thwackey"
+    },
+    {
+     "card_id": "100",
+     "count": 2,
+     "name": "Goldeen"
+    },
+    {
+     "card_id": "240",
+     "count": 1,
+     "name": "Seaking"
+    },
+    {
+     "card_id": "73",
+     "count": 1,
+     "name": "Rellor"
+    },
+    {
+     "card_id": "74",
+     "count": 1,
+     "name": "Rabsca"
+    },
+    {
+     "card_id": "343",
+     "count": 1,
+     "name": "Shaymin"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 2,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1429",
+     "count": 2,
+     "name": "Gladion's Final Battle"
+    },
+    {
+     "card_id": "1191",
+     "count": 1,
+     "name": "Kieran"
+    },
+    {
+     "card_id": "1184",
+     "count": 1,
+     "name": "Lana's Aid"
+    },
+    {
+     "card_id": "1086",
+     "count": 4,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1121",
+     "count": 3,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1097",
+     "count": 2,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1137",
+     "count": 1,
+     "name": "Tool Scrapper"
+    },
+    {
+     "card_id": "1092",
+     "count": 1,
+     "name": "Secret Box"
+    },
+    {
+     "card_id": "1174",
+     "count": 2,
+     "name": "Air Balloon"
+    },
+    {
+     "card_id": "1175",
+     "count": 2,
+     "name": "Brave Bangle"
+    },
+    {
+     "card_id": "1245",
+     "count": 4,
+     "name": "Festival Grounds"
+    },
+    {
+     "card_id": "1261",
+     "count": 1,
+     "name": "Forest of Vitality"
+    },
+    {
+     "card_id": "1663",
+     "count": 3,
+     "name": "Growing Grass Energy"
+    },
+    {
+     "card_id": "1",
+     "count": 2,
+     "name": "Grass Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "mega-rayquaza-ex",
+   "name": "Mega Rayquaza ex",
+   "meta_share": 0.0222,
+   "decks_in_dataset": 13,
+   "best_place": 8,
+   "core_cards": [
+    {
+     "card_id": "756",
+     "count": 4,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "1647",
+     "count": 2,
+     "name": "Mega Rayquaza ex"
+    },
+    {
+     "card_id": "1651",
+     "count": 2,
+     "name": "Talonflame ex"
+    },
+    {
+     "card_id": "357",
+     "count": 2,
+     "name": "Ethan's Ho-Oh ex"
+    },
+    {
+     "card_id": "184",
+     "count": 2,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 2,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "37",
+     "count": 1,
+     "name": "Iron Thorns ex"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1205",
+     "count": 3,
+     "name": "Cyrano"
+    },
+    {
+     "card_id": "1198",
+     "count": 2,
+     "name": "Crispin"
+    },
+    {
+     "card_id": "1227",
+     "count": 2,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1213",
+     "count": 2,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1116",
+     "count": 4,
+     "name": "Energy Switch"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1653",
+     "count": 1,
+     "name": "Adventure Lantern"
+    },
+    {
+     "card_id": "1148",
+     "count": 1,
+     "name": "Blowtorch"
+    },
+    {
+     "card_id": "1349",
+     "count": 1,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1159",
+     "count": 1,
+     "name": "Hero's Cape"
+    },
+    {
+     "card_id": "1656",
+     "count": 4,
+     "name": "Legendary Pyroduct"
+    },
+    {
+     "card_id": "2",
+     "count": 10,
+     "name": "Fire Energy"
+    },
+    {
+     "card_id": "4",
+     "count": 5,
+     "name": "Lightning Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "mega-lucario-ex",
+   "name": "Mega Lucario ex",
+   "meta_share": 0.0177,
+   "decks_in_dataset": 13,
+   "best_place": 46,
+   "core_cards": [
+    {
+     "card_id": "677",
+     "count": 3,
+     "name": "Riolu"
+    },
+    {
+     "card_id": "678",
+     "count": 3,
+     "name": "Mega Lucario ex"
+    },
+    {
+     "card_id": "673",
+     "count": 2,
+     "name": "Makuhita"
+    },
+    {
+     "card_id": "674",
+     "count": 2,
+     "name": "Hariyama"
+    },
+    {
+     "card_id": "676",
+     "count": 2,
+     "name": "Solrock"
+    },
+    {
+     "card_id": "675",
+     "count": 2,
+     "name": "Lunatone"
+    },
+    {
+     "card_id": "142",
+     "count": 1,
+     "name": "Genesect"
+    },
+    {
+     "card_id": "343",
+     "count": 1,
+     "name": "Shaymin"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1213",
+     "count": 2,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1182",
+     "count": 2,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1229",
+     "count": 1,
+     "name": "Wally's Compassion"
+    },
+    {
+     "card_id": "1142",
+     "count": 4,
+     "name": "Fighting Gong"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1141",
+     "count": 4,
+     "name": "Premium Power Pro"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1092",
+     "count": 1,
+     "name": "Secret Box"
+    },
+    {
+     "card_id": "1174",
+     "count": 3,
+     "name": "Air Balloon"
+    },
+    {
+     "card_id": "1252",
+     "count": 2,
+     "name": "Gravity Mountain"
+    },
+    {
+     "card_id": "6",
+     "count": 11,
+     "name": "Fighting Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "dhelmise-hide-n-sneak",
+   "name": "Dhelmise Hide n' Sneak",
+   "meta_share": 0.0174,
+   "decks_in_dataset": 12,
+   "best_place": 35,
+   "core_cards": [
+    {
+     "card_id": "1358",
+     "count": 4,
+     "name": "Poltchageist"
+    },
+    {
+     "card_id": "1359",
+     "count": 2,
+     "name": "Sinistcha"
+    },
+    {
+     "card_id": "1392",
+     "count": 4,
+     "name": "Dhelmise"
+    },
+    {
+     "card_id": "1386",
+     "count": 3,
+     "name": "Shuppet"
+    },
+    {
+     "card_id": "1387",
+     "count": 3,
+     "name": "Banette"
+    },
+    {
+     "card_id": "305",
+     "count": 2,
+     "name": "Dunsparce"
+    },
+    {
+     "card_id": "66",
+     "count": 2,
+     "name": "Dudunsparce"
+    },
+    {
+     "card_id": "306",
+     "count": 1,
+     "name": "Dudunsparce ex"
+    },
+    {
+     "card_id": "272",
+     "count": 2,
+     "name": "Lillie's Clefairy ex"
+    },
+    {
+     "card_id": "184",
+     "count": 1,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "44",
+     "count": 1,
+     "name": "Bloodmoon Ursaluna ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1185",
+     "count": 3,
+     "name": "Explorer's Guidance"
+    },
+    {
+     "card_id": "1430",
+     "count": 3,
+     "name": "Gwynn"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1097",
+     "count": 3,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1122",
+     "count": 1,
+     "name": "Pokégear 3.0"
+    },
+    {
+     "card_id": "1347",
+     "count": 3,
+     "name": "Prism Tower"
+    },
+    {
+     "card_id": "19",
+     "count": 4,
+     "name": "Telepathic Psychic Energy"
+    },
+    {
+     "card_id": "5",
+     "count": 2,
+     "name": "Psychic Energy"
+    },
+    {
+     "card_id": "12",
+     "count": 1,
+     "name": "Legacy Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "rockets-honchkrow",
+   "name": "Rocket's Honchkrow",
+   "meta_share": 0.0147,
+   "decks_in_dataset": 6,
+   "best_place": 11,
+   "core_cards": [
+    {
+     "card_id": "463",
+     "count": 4,
+     "name": "Team Rocket's Murkrow"
+    },
+    {
+     "card_id": "891",
+     "count": 3,
+     "name": "Team Rocket's Honchkrow"
+    },
+    {
+     "card_id": "473",
+     "count": 2,
+     "name": "Team Rocket's Porygon"
+    },
+    {
+     "card_id": "474",
+     "count": 1,
+     "name": "Team Rocket's Porygon2"
+    },
+    {
+     "card_id": "414",
+     "count": 2,
+     "name": "Team Rocket's Articuno"
+    },
+    {
+     "card_id": "1217",
+     "count": 4,
+     "name": "Team Rocket's Archer"
+    },
+    {
+     "card_id": "1216",
+     "count": 4,
+     "name": "Team Rocket's Ariana"
+    },
+    {
+     "card_id": "1219",
+     "count": 4,
+     "name": "Team Rocket's Petrel"
+    },
+    {
+     "card_id": "1220",
+     "count": 4,
+     "name": "Team Rocket's Proton"
+    },
+    {
+     "card_id": "1218",
+     "count": 4,
+     "name": "Team Rocket's Giovanni"
+    },
+    {
+     "card_id": "1134",
+     "count": 4,
+     "name": "Team Rocket's Transceiver"
+    },
+    {
+     "card_id": "1077",
+     "count": 4,
+     "name": "Roto-Stick"
+    },
+    {
+     "card_id": "1097",
+     "count": 3,
+     "name": "Night Stretcher"
+    },
+    {
+     "card_id": "1152",
+     "count": 3,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1121",
+     "count": 1,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1109",
+     "count": 1,
+     "name": "Miracle Headset"
+    },
+    {
+     "card_id": "1175",
+     "count": 1,
+     "name": "Brave Bangle"
+    },
+    {
+     "card_id": "1257",
+     "count": 3,
+     "name": "Team Rocket's Factory"
+    },
+    {
+     "card_id": "15",
+     "count": 4,
+     "name": "Team Rocket's Energy"
+    },
+    {
+     "card_id": "17",
+     "count": 4,
+     "name": "Ignition Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "mega-sharpedo-ex",
+   "name": "Mega Sharpedo ex",
+   "meta_share": 0.0139,
+   "decks_in_dataset": 7,
+   "best_place": 25,
+   "core_cards": [
+    {
+     "card_id": "827",
+     "count": 3,
+     "name": "Carvanha"
+    },
+    {
+     "card_id": "828",
+     "count": 4,
+     "name": "Mega Sharpedo ex"
+    },
+    {
+     "card_id": "141",
+     "count": 3,
+     "name": "Pecharunt ex"
+    },
+    {
+     "card_id": "833",
+     "count": 2,
+     "name": "Toxel"
+    },
+    {
+     "card_id": "834",
+     "count": 2,
+     "name": "Toxtricity"
+    },
+    {
+     "card_id": "112",
+     "count": 2,
+     "name": "Munkidori"
+    },
+    {
+     "card_id": "122",
+     "count": 2,
+     "name": "Tatsugiri"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 4,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1213",
+     "count": 3,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1219",
+     "count": 1,
+     "name": "Team Rocket's Petrel"
+    },
+    {
+     "card_id": "1086",
+     "count": 4,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1080",
+     "count": 1,
+     "name": "Unfair Stamp"
+    },
+    {
+     "card_id": "1162",
+     "count": 3,
+     "name": "Binding Mochi"
+    },
+    {
+     "card_id": "1256",
+     "count": 4,
+     "name": "Team Rocket's Watchtower"
+    },
+    {
+     "card_id": "7",
+     "count": 9,
+     "name": "Darkness Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "mega-lopunny-ex",
+   "name": "Mega Lopunny ex",
+   "meta_share": 0.0109,
+   "decks_in_dataset": 6,
+   "best_place": 47,
+   "core_cards": [
+    {
+     "card_id": "131",
+     "count": 3,
+     "name": "Duskull"
+    },
+    {
+     "card_id": "132",
+     "count": 2,
+     "name": "Dusclops"
+    },
+    {
+     "card_id": "133",
+     "count": 3,
+     "name": "Dusknoir"
+    },
+    {
+     "card_id": "54",
+     "count": 2,
+     "name": "Bronzor"
+    },
+    {
+     "card_id": "55",
+     "count": 2,
+     "name": "Bronzong"
+    },
+    {
+     "card_id": "848",
+     "count": 2,
+     "name": "Buneary"
+    },
+    {
+     "card_id": "849",
+     "count": 2,
+     "name": "Mega Lopunny ex"
+    },
+    {
+     "card_id": "756",
+     "count": 2,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "184",
+     "count": 2,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "44",
+     "count": 1,
+     "name": "Bloodmoon Ursaluna ex"
+    },
+    {
+     "card_id": "1502",
+     "count": 1,
+     "name": "Mew ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 1,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "1225",
+     "count": 4,
+     "name": "Hilda"
+    },
+    {
+     "card_id": "1227",
+     "count": 4,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1182",
+     "count": 3,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1189",
+     "count": 1,
+     "name": "Salvatore"
+    },
+    {
+     "card_id": "1229",
+     "count": 1,
+     "name": "Wally's Compassion"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1152",
+     "count": 4,
+     "name": "Poké Pad"
+    },
+    {
+     "card_id": "1123",
+     "count": 4,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1079",
+     "count": 3,
+     "name": "Rare Candy"
+    },
+    {
+     "card_id": "1349",
+     "count": 1,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1246",
+     "count": 2,
+     "name": "Jamming Tower"
+    },
+    {
+     "card_id": "19",
+     "count": 4,
+     "name": "Telepathic Psychic Energy"
+    },
+    {
+     "card_id": "13",
+     "count": 1,
+     "name": "Enriching Energy"
+    },
+    {
+     "card_id": "5",
+     "count": 1,
+     "name": "Psychic Energy"
+    }
+   ]
+  },
+  {
+   "archetype_id": "talonflame-dusknoir",
+   "name": "Talonflame Dusknoir",
+   "meta_share": 0.0104,
+   "decks_in_dataset": 7,
+   "best_place": 81,
+   "core_cards": [
+    {
+     "card_id": "131",
+     "count": 4,
+     "name": "Duskull"
+    },
+    {
+     "card_id": "132",
+     "count": 3,
+     "name": "Dusclops"
+    },
+    {
+     "card_id": "133",
+     "count": 3,
+     "name": "Dusknoir"
+    },
+    {
+     "card_id": "756",
+     "count": 4,
+     "name": "Mega Kangaskhan ex"
+    },
+    {
+     "card_id": "1651",
+     "count": 3,
+     "name": "Talonflame ex"
+    },
+    {
+     "card_id": "184",
+     "count": 3,
+     "name": "Latias ex"
+    },
+    {
+     "card_id": "1071",
+     "count": 2,
+     "name": "Meowth ex"
+    },
+    {
+     "card_id": "140",
+     "count": 1,
+     "name": "Fezandipiti ex"
+    },
+    {
+     "card_id": "44",
+     "count": 1,
+     "name": "Bloodmoon Ursaluna ex"
+    },
+    {
+     "card_id": "1225",
+     "count": 3,
+     "name": "Hilda"
+    },
+    {
+     "card_id": "1182",
+     "count": 2,
+     "name": "Boss's Orders"
+    },
+    {
+     "card_id": "1227",
+     "count": 1,
+     "name": "Lillie's Determination"
+    },
+    {
+     "card_id": "1211",
+     "count": 1,
+     "name": "Black Belt's Training"
+    },
+    {
+     "card_id": "1213",
+     "count": 1,
+     "name": "Judge"
+    },
+    {
+     "card_id": "1205",
+     "count": 1,
+     "name": "Cyrano"
+    },
+    {
+     "card_id": "1231",
+     "count": 1,
+     "name": "Dawn"
+    },
+    {
+     "card_id": "1188",
+     "count": 1,
+     "name": "Ciphermaniac's Codebreaking"
+    },
+    {
+     "card_id": "1102",
+     "count": 4,
+     "name": "Dusk Ball"
+    },
+    {
+     "card_id": "1121",
+     "count": 4,
+     "name": "Ultra Ball"
+    },
+    {
+     "card_id": "1079",
+     "count": 4,
+     "name": "Rare Candy"
+    },
+    {
+     "card_id": "1086",
+     "count": 2,
+     "name": "Buddy-Buddy Poffin"
+    },
+    {
+     "card_id": "1349",
+     "count": 2,
+     "name": "Special Red Card"
+    },
+    {
+     "card_id": "1088",
+     "count": 1,
+     "name": "Prime Catcher"
+    },
+    {
+     "card_id": "1147",
+     "count": 1,
+     "name": "Jumbo Ice Cream"
+    },
+    {
+     "card_id": "1123",
+     "count": 1,
+     "name": "Switch"
+    },
+    {
+     "card_id": "1246",
+     "count": 1,
+     "name": "Jamming Tower"
+    },
+    {
+     "card_id": "1266",
+     "count": 1,
+     "name": "Nighttime Mine"
+    },
+    {
+     "card_id": "17",
+     "count": 4,
+     "name": "Ignition Energy"
+    }
+   ]
+  }
+ ]
 }

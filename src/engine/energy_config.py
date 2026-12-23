@@ -2,6 +2,7 @@
 Canonical 9-Type Pokémon Energy System Configuration and Cost Engine
 Source of truth for Energy types, card definitions, symbol mappings, and attack validation.
 """
+from functools import lru_cache
 from typing import Dict, List, Any, Union, Tuple, Optional, Set
 from collections import Counter
 import re
@@ -70,7 +71,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Grass",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_grass_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Grass Energy."
     },
     "Fire": {
@@ -83,7 +84,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Fire",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_fire_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Fire Energy."
     },
     "Water": {
@@ -96,7 +97,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Water",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_water_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Water Energy."
     },
     "Lightning": {
@@ -109,7 +110,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Lightning",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_lightning_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Lightning Energy."
     },
     "Fighting": {
@@ -122,7 +123,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Fighting",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_fighting_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Fighting Energy."
     },
     "Psychic": {
@@ -135,7 +136,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Psychic",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_psychic_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Psychic Energy."
     },
     "Darkness": {
@@ -148,7 +149,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Darkness",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_darkness_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Darkness Energy."
     },
     "Metal": {
@@ -161,7 +162,7 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Metal",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_metal_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Metal Energy."
     },
     "Dragon": {
@@ -174,17 +175,26 @@ CANONICAL_BASIC_ENERGIES = {
         "energy_type": "Dragon",
         "stage": None,
         "rarity": "Common",
-        "image": "/static/card_images/energy_dragon_basic.png",
+        "image": "/static/card_images/placeholder_energy.svg",
         "effect": "Provides 1 Dragon Energy."
     }
 }
 
 
+@lru_cache(maxsize=4096)
+def _normalize_text(text: str) -> str:
+    return _normalize_energy_type(text)
+
+
 def normalize_energy_type(raw_type: Any) -> str:
     """Normalizes any string or raw identifier to a canonical Energy type."""
+    return _normalize_text(str(raw_type)) if isinstance(raw_type, str) else _normalize_energy_type(raw_type)
+
+
+def _normalize_energy_type(raw_type: Any) -> str:
     if not raw_type:
         return "Colorless"
-    
+
     if isinstance(raw_type, dict):
         raw_type = raw_type.get("energy_type") or raw_type.get("pokemon_type") or raw_type.get("type") or raw_type.get("name") or "Colorless"
 

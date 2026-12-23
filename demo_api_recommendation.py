@@ -5,6 +5,8 @@ Demonstrates passing our card details and opponent deck details to receive optim
 import sys
 import json
 
+import requests
+
 API_URL = "http://127.0.0.1:8000/api/v1/recommend-move"
 API_KEY = "tcg-live-secret-key-2026"
 
@@ -63,7 +65,6 @@ def main():
     print("-" * 75)
 
     try:
-        import requests
         response = requests.post(
             API_URL,
             headers={
@@ -90,33 +91,9 @@ def main():
         else:
             print(f"[-] Error ({response.status_code}): {response.text}")
 
-    except Exception:
-        print("[!] Server is offline. Running direct in-process engine simulation:")
-        from src.engine.card_resolver import CardResolver
-        from src.engine.action_mask import ActionMaskEngine
-        from src.engine.explainer import ActionExplainer
-        from src.models.policy_value_net import PolicyValueNetwork
+    except requests.exceptions.ConnectionError:
+        print("[!] The server is not running. Start it first: python run_server.py")
 
-        with open("data/cards_dataset.json", "r", encoding="utf-8") as f:
-            cards = {c["card_id"]: c for c in json.load(f)["cards"]}
-        resolver = CardResolver(cards)
-        masker = ActionMaskEngine(cards)
-        explainer = ActionExplainer(cards)
-        net = PolicyValueNetwork()
-
-        game_state = resolver.build_game_state(payload["our_cards"], payload["opponent_cards"], payload["turn_context"])
-        legal = masker.get_legal_actions(game_state)
-        ranked, base_win = net.rank_legal_actions(game_state, legal)
-
-        print(f"[+] Evaluated {len(legal)} legal actions. Current win rate: {base_win * 100:.1f}%")
-        top_act = ranked[0]["action"]
-        print(f"[>>>] Best Play (#1): {top_act.get('action_type')} ({top_act.get('card_name')}) -> {ranked[0]['post_win_prob']*100:.1f}%")
-        print(f"  Rationale: {explainer.explain(top_act, game_state, ranked[0]['post_win_prob'])}")
-
-        print("\n[+] Alternative Moves:")
-        for rank_idx, item in enumerate(ranked[1:4], start=2):
-            act = item["action"]
-            print(f"  #{rank_idx} [{act.get('action_type')}] {act.get('card_name', '')} -> {item['post_win_prob']*100:.1f}% | {explainer.explain(act, game_state, item['post_win_prob'])}")
 
 if __name__ == "__main__":
     main()

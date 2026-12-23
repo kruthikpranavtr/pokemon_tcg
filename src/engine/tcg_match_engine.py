@@ -192,7 +192,7 @@ class TCGMatchEngine:
             deck.extend([name] * cnt)
 
         # 4. Authentic Trainers (Items & Supporters)
-        num_trainers = random.randint(26, 32)
+        num_trainers = min(random.randint(26, 32), 60 - len(deck) - 12)  # leave room for at least 12 energies
         sample_size = min(len(self.trainer_pool), 8)
         selected_trainers = random.sample(self.trainer_pool, sample_size) if sample_size > 0 else ["Potion", "Switch", "Poké Ball", "Ultra Ball"]
         t_counts = Counter()
@@ -401,7 +401,8 @@ class TCGMatchEngine:
 
         # Opponent Initial Placement Setup
         self.opp_hand = [self.opp_deck.pop() for _ in range(min(5, len(self.opp_deck))) if self.opp_deck]
-        while not self.has_basic_pokemon(self.opp_hand) and len(self.opp_deck) > 0:
+        # A deck without any Basic Pokémon would be redrawn for ever
+        while self.has_basic_pokemon(self.opp_deck) and not self.has_basic_pokemon(self.opp_hand):
             self.opp_deck.extend(self.opp_hand)
             random.shuffle(self.opp_deck)
             self.opp_hand = [self.opp_deck.pop() for _ in range(min(5, len(self.opp_deck))) if self.opp_deck]
@@ -949,11 +950,11 @@ class TCGMatchEngine:
             target_pkmn = self.player_active
             is_active = True
         elif "bench" in target_clean or target_clean in ["0", "1", "2"]:
-            idx = 0
-            if "0" in target_clean: idx = 0
-            elif "1" in target_clean: idx = 0 if "bench_1" == target_clean else 1
-            elif "2" in target_clean: idx = 1 if "bench_2" == target_clean else 2
-            elif "3" in target_clean: idx = 2
+            # Bench places are 0, 1 and 2, the same as for energy and switching
+            digits = re.sub(r"[^\d]", "", target_clean)
+            idx = int(digits) if digits else next(
+                (i for i, b in enumerate(self.player_bench) if b and evolves_from.lower() in b["name"].lower()), 0
+            )
             if 0 <= idx < 3:
                 target_pkmn = self.player_bench[idx]
                 bench_slot = idx
@@ -1122,6 +1123,9 @@ class TCGMatchEngine:
             self.match_log.append(f"👑 Promoted [{self.player_active['name']}] from Bench to Active!")
             return {"status": "success", "active": self.player_active}
 
+        if self.retreated_this_turn:
+            return {"status": "error", "message": "You can only switch your Active Pokémon once per turn."}
+
         # Swap Active and Benched Pokémon
         prev_active = self.player_active
         new_active = self.player_bench[bench_slot_index]
@@ -1163,7 +1167,7 @@ class TCGMatchEngine:
         p_meta = self._get_meta(p_active["name"])
 
         # Find the attack definition
-        attacks = p_meta.get("attacks") or p_active.get("attacks") or []
+        attacks = p_active.get("attacks") or p_meta.get("attacks") or []
         target_attack = None
         for atk in attacks:
             if atk.get("name", "").lower() == attack_name.lower():
@@ -1186,7 +1190,8 @@ class TCGMatchEngine:
                 }
 
         if not target_attack:
-            target_attack = {"name": attack_name, "damage": base_damage or 30, "cost": ["Colorless"]}
+            # The page used to decide the damage of an attack that the Pokémon does not have
+            return {"status": "error", "message": f"{p_active['name']} has no attack called '{attack_name}'."}
 
         # STRICT ENERGY REQUIREMENT CHECK
         cost_list = target_attack.get("cost") or []
@@ -1203,11 +1208,7 @@ class TCGMatchEngine:
             }
 
         # Calculate Damage & Type Matchup (+50% / -50% / Normal)
-        dmg = base_damage or 0
-        raw_dmg = str(target_attack.get("damage") or "")
-        clean_dmg = re.sub(r"[^\d]", "", raw_dmg)
-        if clean_dmg:
-            dmg = int(clean_dmg)
+        dmg = int(re.sub(r"[^\d]", "", str(target_attack.get("damage") or "")) or 0)
 
         opp_meta = self._get_meta(self.opp_active["name"])
         p_type = p_active.get("pokemon_type") or p_meta.get("pokemon_type") or "Colorless"
@@ -1339,11 +1340,11 @@ class TCGMatchEngine:
         if self.opp_active and self.player_active:
             opp_atks = self.opp_active.get("attacks") or []
             valid_atk = None
+            printed = lambda atk: int(re.sub(r"[^\d]", "", str(atk.get("damage") or "")) or 0)
             for atk in opp_atks:
                 can_atk, reason, _ = validate_attack_cost(self.opp_active.get("attached_energy", []), atk.get("cost", []))
-                if can_atk:
-                    valid_atk = atk
-                    break
+                if can_atk and (valid_atk is None or printed(atk) > printed(valid_atk)):
+                    valid_atk = atk  # the hardest attack that it can pay for
 
             if not valid_atk and self.opp_active.get("attack_1_name"):
                 atk1_cost = self.opp_active.get("attack_1_energy") or []
@@ -1366,11 +1367,7 @@ class TCGMatchEngine:
                 self._check_and_refill_empty_hand()
                 return
 
-            dmg = 30
-            raw_d = str(valid_atk.get("damage") or "")
-            clean_d = re.sub(r"[^\d]", "", raw_d)
-            if clean_d:
-                dmg = int(clean_d)
+            dmg = printed(valid_atk)  # an attack without printed damage does none
 
             p_meta = self._get_meta(self.player_active["name"])
             opp_meta = self._get_meta(self.opp_active["name"])
@@ -1411,6 +1408,13 @@ class TCGMatchEngine:
                 self.opp_prizes_taken += 1
                 self.match_log.append(f"⚠️ [KNOCKOUT] Your Active {self.player_active['name']} was Knocked Out!")
                 self.player_active = None
+
+                # The opponent wins with their sixth prize, just like the player
+                if self.opp_prizes_taken >= 6:
+                    self.winner = "Opponent"
+                    self.phase = "MATCH_OVER"
+                    self.match_log.append("❌ DEFEAT: The opponent took all 6 prizes.")
+                    return
 
                 # Check if player has bench Pokémon
                 available_bench = [i for i, b in enumerate(self.player_bench) if b is not None]
@@ -1510,10 +1514,10 @@ class TCGMatchEngine:
             meta = self._get_meta(c)
             if meta.get("card_type") == "pokemon" and meta.get("stage") in ["Stage 1", "Stage 2"]:
                 evo = (meta.get("evolves_from") or "").lower()
-                if self.player_active and evo in self.player_active["name"].lower():
+                if evo and self.player_active and evo in self.player_active["name"].lower():
                     actions.append({"action_type": "EVOLVE_POKEMON", "card_name": c, "target": "active", "hand_index": idx})
                 for b_idx, b in enumerate(self.player_bench):
-                    if b and evo in b["name"].lower():
+                    if evo and b and evo in b["name"].lower():
                         actions.append({"action_type": "EVOLVE_POKEMON", "card_name": c, "target": f"bench_{b_idx}", "hand_index": idx})
 
         # 5. PLAY_TRAINER
@@ -1527,7 +1531,7 @@ class TCGMatchEngine:
 
         # 6. RETREAT / SWITCH
         for b_idx, b in enumerate(self.player_bench):
-            if b is not None:
+            if b is not None and not self.retreated_this_turn:
                 actions.append({"action_type": "RETREAT", "bench_slot": b_idx, "pokemon": b["name"]})
 
         # 7. ATTACK (requires energy check)
@@ -1544,7 +1548,7 @@ class TCGMatchEngine:
 
         return actions
 
-    def get_game_state_dict(self) -> Dict[str, Any]:
+    def get_game_state_dict(self, include_actions: bool = True) -> Dict[str, Any]:
         """Serializes current match state into authoritative dictionary."""
         self._check_and_refill_empty_hand()
         # Non-null bench items for UI backwards-compatibility
@@ -1560,6 +1564,13 @@ class TCGMatchEngine:
             "energy_attached_this_turn": self.energy_attached_this_turn,
             "hasAttachedEnergyThisTurn": self.energy_attached_this_turn,
             "supporter_played_this_turn": self.supporter_played_this_turn,
+            # The move generator reads these: without them it offered moves that were already used up this turn
+            "turn_flags": {
+                "card_drawn_this_turn": self.card_drawn_this_turn,
+                "energy_attached_this_turn": self.energy_attached_this_turn,
+                "supporter_played_this_turn": self.supporter_played_this_turn,
+                "retreated_this_turn": self.retreated_this_turn,
+            },
             "mulligan_required": self.mulligan_required,
             "winner": self.winner,
             "player": {
@@ -1582,7 +1593,7 @@ class TCGMatchEngine:
                 "prizes_remaining": max(0, 6 - self.opp_prizes_taken),
                 "prizes_taken": self.opp_prizes_taken
             },
-            "available_legal_actions": self.get_available_legal_actions(),
+            "available_legal_actions": self.get_available_legal_actions() if include_actions else [],
             "match_log": self.match_log
         }
 
@@ -1621,8 +1632,8 @@ class TCGMatchEngine:
         cname = meta.get("name") or meta.get("card_name") or str(identifier)
         cid = str(meta.get("card_id") or identifier)
         img = meta.get("image")
-        if not img or not img.startswith("/static/"):
-            img = f"/static/card_images/{cid}.png"
+        if not img or not img.startswith(("/static/", "https://")):
+            img = "/static/card_images/placeholder_energy.svg" if cid.startswith("energy_") else f"/static/card_images/{cid}.png"
         return {
             "card_id": cid,
             "name": cname,
@@ -1651,7 +1662,15 @@ class TCGMatchEngine:
         }
 
     def _get_meta(self, identifier: Any) -> Dict[str, Any]:
-        """Authoritative metadata lookup by card_id, name, or card dict."""
+        """Authoritative metadata lookup by card_id, name, or card dict. Results are remembered: a name search reads the whole card list."""
+        if isinstance(identifier, str):
+            cache = self.__dict__.setdefault("_meta_cache", {})
+            if identifier not in cache:
+                cache[identifier] = self._find_meta(identifier)
+            return cache[identifier]
+        return self._find_meta(identifier)
+
+    def _find_meta(self, identifier: Any) -> Dict[str, Any]:
         if not identifier:
             return {}
         if isinstance(identifier, dict):
@@ -1674,6 +1693,18 @@ class TCGMatchEngine:
             return self.card_db[legacy_map[ident_str]]
 
         ident_norm = ident_str.replace("’", "'").lower()
+
+        for c_dict in CANONICAL_BASIC_ENERGIES.values():
+            if ident_norm in (c_dict["name"].lower(), c_dict["card_id"].lower()):
+                return c_dict
+
+        # A card with exactly this name comes before any other card that is only similar
+        index = self.__dict__.setdefault("_name_index", {})
+        if not index:
+            for c in self.card_db.values():
+                index.setdefault((c.get("name") or c.get("card_name") or "").replace("’", "'").lower(), c)
+        if ident_norm in index:
+            return index[ident_norm]
 
         common_aliases = {
             "charizard ex": "790",
@@ -1703,16 +1734,6 @@ class TCGMatchEngine:
         }
         if ident_norm in energy_aliases and energy_aliases[ident_norm] in self.card_db:
             return self.card_db[energy_aliases[ident_norm]]
-
-        for etype, c_dict in CANONICAL_BASIC_ENERGIES.items():
-            if ident_norm in (c_dict["name"].lower(), c_dict["card_id"].lower(), f"{etype.lower()} energy"):
-                return c_dict
-        for c in self.card_db.values():
-            c_norm = (c.get("name") or c.get("card_name") or "").replace("’", "'").lower()
-            if c_norm == ident_norm:
-                return c
-            if str(c.get("card_id", "")).strip() == ident_str:
-                return c
 
         for c in self.card_db.values():
             c_norm = (c.get("name") or c.get("card_name") or "").replace("’", "'").lower()

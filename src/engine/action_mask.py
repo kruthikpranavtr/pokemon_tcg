@@ -237,7 +237,7 @@ class ActionMaskEngine:
 
         # 4. RETREAT / SWITCH WITH BENCH
         for b_idx, b in enumerate(bench):
-            if b:
+            if b and not retreated:
                 legal_actions.append({
                     "action_type": "RETREAT",
                     "bench_slot": b_idx,

@@ -91,6 +91,7 @@ class RulesEngine:
         radiant_count = 0
         ace_spec_count = 0
         basic_pokemon_count = 0
+        copies = {}
 
         for item in deck_list:
             cid = item.get("card_id")
@@ -107,8 +108,10 @@ class RulesEngine:
 
             # 4-copy rule (Basic Energy exempt)
             if "Basic Energy" not in subtypes:
-                if count > 4:
-                    errors.append(f"Exceeded 4 copies of '{name}' (count: {count}).")
+                # Different printings of a card share the limit
+                copies[name] = copies.get(name, 0) + count
+                if copies[name] > 4 >= copies[name] - count:
+                    errors.append(f"Exceeded 4 copies of '{name}' (count: {copies[name]}).")
 
             # Radiant rule
             if "Radiant" in subtypes:

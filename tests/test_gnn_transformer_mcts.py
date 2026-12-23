@@ -110,7 +110,7 @@ class TestGNNTransformerMCTSEngine(unittest.TestCase):
         self.assertIn("post_win_prob", top)
         self.assertTrue(top["mcts_visits"] > 0)
 
-    def test_api_recommend_move_with_mcts_and_gnn(self):
+    def test_api_recommend_move_uses_trained_advisor(self):
         payload = {
             "session_id": "hybrid-test-1",
             "our_cards": {
@@ -141,9 +141,8 @@ class TestGNNTransformerMCTSEngine(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         data = res.json()
         self.assertEqual(data.get("status"), "success")
-        self.assertIn("mcts_search_telemetry", data)
-        self.assertIn("gnn_board_telemetry", data)
-        self.assertIn("transformer_telemetry", data)
+        # The API uses the trained advisor. These networks were never trained, so it must not claim them.
+        self.assertNotIn("GNN", data["model_architecture"])
         self.assertIn("current_win_probability", data)
         self.assertTrue(len(data.get("all_recommended_moves", [])) > 0)
 

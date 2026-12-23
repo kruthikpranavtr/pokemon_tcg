@@ -89,11 +89,12 @@ class TestPokemonTcgGameAndAi(unittest.TestCase):
         initial_opp_deck = len(self.engine.opp_deck)
         initial_p_hp = self.engine.player_active["current_hp"]
 
-        # Simulate opponent turn directly
+        # Some attacks need several Energy or do no damage: give it a plain one
+        self.engine.opp_active["attacks"] = [{"name": "Tackle", "damage": "30", "base_damage": 30, "cost": ["Colorless"]}]
         self.engine._simulate_opponent_turn()
 
-        # Check that opponent drew a card
-        self.assertEqual(len(self.engine.opp_deck), initial_opp_deck - 1)
+        # The opponent drew a card (and may have taken an energy or a Basic Pokémon from the deck)
+        self.assertLessEqual(len(self.engine.opp_deck), initial_opp_deck - 1)
         # Check that opponent attached energy
         self.assertTrue(len(self.engine.opp_active["attached_energy"]) >= 1)
         # Check that opponent attacked and dealt damage to player (or knocked out)
@@ -109,7 +110,10 @@ class TestPokemonTcgGameAndAi(unittest.TestCase):
         self.engine.opp_active["current_hp"] = 30
         initial_prizes = self.engine.player_prizes_taken
 
-        res = self.engine.execute_attack("Burning Darkness", base_damage=180)
+        # The Pokémon may only use its own attacks
+        self.assertEqual(self.engine.execute_attack("Burning Darkness", base_damage=180)["status"], "error")
+        self.engine.player_active["attacks"] = [{"name": "Burning Darkness", "damage": "180", "base_damage": 180, "cost": ["Fire", "Fire"]}]
+        res = self.engine.execute_attack("Burning Darkness")
         self.assertTrue(res.get("knockout"))
         self.assertEqual(self.engine.player_prizes_taken, initial_prizes + 1)
         # Benched Iron Hands ex should be promoted to Active
@@ -121,7 +125,9 @@ class TestPokemonTcgGameAndAi(unittest.TestCase):
         self.engine.player_active["attached_energy"] = ["Fire", "Fire", "Fire", "Colorless", "Colorless"]
         for turn in range(1, 6):
             # Player draws and attacks
-            self.engine.execute_attack("Ember", base_damage=50)
+            if self.engine.phase == "WAITING_FOR_PROMOTION":
+                self.engine.promote_bench_to_active(next(i for i, b in enumerate(self.engine.player_bench) if b))
+            self.engine.execute_attack(self.engine.player_active["attacks"][0]["name"])
             if self.engine.winner:
                 break
             self.engine.end_turn()
@@ -137,7 +143,7 @@ class TestPokemonTcgGameAndAi(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         html = res.text
         # Verify key UI components
-        self.assertIn("OFFICIAL POKÉMON TCG ESPORTS MATCH ARENA", html)
+        self.assertIn("FAN-MADE PRACTICE ARENA", html)
         self.assertIn("executeAiTurn", html)
         self.assertIn("canPayAttackCost", html)
         self.assertIn("loadTop60RecommendedDeck", html)

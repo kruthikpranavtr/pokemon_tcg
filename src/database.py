@@ -13,7 +13,7 @@ from typing import Dict, List, Any, Optional, Tuple
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-DB_PATH = os.path.join(DATA_DIR, "pokemon_tcg.db")
+DB_PATH = os.environ.get("POKEMON_TCG_DB") or os.path.join(DATA_DIR, "pokemon_tcg.db")
 CARDS_FILE = os.path.join(DATA_DIR, "cards_dataset.json")
 
 
@@ -157,7 +157,6 @@ def init_db():
 
     # Seed/update master cards with authentic images and attributes
     seed_master_cards(conn)
-    ensure_classic_trainers(conn)
     conn.close()
 
 
@@ -233,56 +232,14 @@ def get_pokemon_image_url(c: dict) -> str:
     return "/static/card_images/placeholder_pokemon.svg"
 
 
-def ensure_classic_trainers(conn: sqlite3.Connection):
-    cursor = conn.cursor()
-    classic = [
-        {
-            "card_id": "trainer_potion",
-            "name": "Potion",
-            "card_type": "trainer",
-            "pokemon_type": "Item",
-            "stage": None,
-            "evolves_from": None,
-            "rarity": "Common",
-            "hp": None,
-            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/potion.png",
-            "attacks_json": "[]",
-            "effect": "Heal 30 damage from 1 of your Pokémon.",
-            "raw_json": json.dumps({
-                "card_id": "trainer_potion", "name": "Potion", "supertype": "Trainer",
-                "subtypes": ["Item"], "effects": [{"type": "HEAL", "text": "Heal 30 damage from 1 of your Pokémon."}]
-            })
-        },
-        {
-            "card_id": "trainer_pokeball",
-            "name": "Poké Ball",
-            "card_type": "trainer",
-            "pokemon_type": "Item",
-            "stage": None,
-            "evolves_from": None,
-            "rarity": "Common",
-            "hp": None,
-            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
-            "attacks_json": "[]",
-            "effect": "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand.",
-            "raw_json": json.dumps({
-                "card_id": "trainer_pokeball", "name": "Poké Ball", "supertype": "Trainer",
-                "subtypes": ["Item"], "effects": [{"type": "SEARCH", "text": "Flip a coin. If heads, draw 1 Pokémon from deck."}]
-            })
-        }
-    ]
-    for card in classic:
-        cursor.execute("""
-        INSERT OR IGNORE INTO master_cards (
-            card_id, dataset_id, name, card_type, pokemon_type, stage,
-            evolves_from, rarity, hp, image, attacks_json, effect, raw_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            card["card_id"], card["card_id"], card["name"], card["card_type"],
-            card["pokemon_type"], card["stage"], card["evolves_from"], card["rarity"],
-            card["hp"], card["image"], card["attacks_json"], card["effect"], card["raw_json"]
-        ))
-    conn.commit()
+def remove_unlisted_cards(conn: sqlite3.Connection, listed: set):
+    """
+    Older versions filled the table with about 1,280 generated cards that do not exist ("Squirtle Strike").
+    They are removed, except those that somebody already has in a collection.
+    """
+    owned = {r[0] for r in conn.execute("SELECT DISTINCT card_id FROM user_collection")}
+    old = [(r[0],) for r in conn.execute("SELECT card_id FROM master_cards") if r[0] not in listed and r[0] not in owned]
+    conn.executemany("DELETE FROM master_cards WHERE card_id = ?", old)
 
 
 def seed_master_cards(conn: sqlite3.Connection):
@@ -366,7 +323,7 @@ def seed_master_cards(conn: sqlite3.Connection):
             ability, weakness, resistance, retreat_cost, json.dumps(c)
         ))
 
-    ensure_classic_trainers(conn)
+    remove_unlisted_cards(conn, {str(c.get("card_id") or c.get("dataset_id")) for c in cards})
     conn.commit()
 
 
