@@ -25,14 +25,14 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             --bg-void: #03050c;
             --surface-cyber: rgba(8, 14, 28, 0.92);
             --surface-glass: rgba(13, 22, 44, 0.8);
-            --neon-cyan: #00f3ff;
-            --neon-cyan-glow: 0 0 15px rgba(0, 243, 255, 0.6), 0 0 30px rgba(0, 243, 255, 0.25);
-            --neon-green: #00ff88;
-            --neon-green-glow: 0 0 15px rgba(0, 255, 136, 0.6), 0 0 30px rgba(0, 255, 136, 0.25);
-            --neon-magenta: #ff007f;
-            --neon-magenta-glow: 0 0 15px rgba(255, 0, 127, 0.6), 0 0 30px rgba(255, 0, 127, 0.25);
-            --neon-purple: #b026ff;
-            --neon-amber: #ffaa00;
+            --neon-cyan: #22d3ee;
+            --neon-cyan-glow: 0 0 15px rgba(34, 211, 238, 0.6), 0 0 30px rgba(34, 211, 238, 0.25);
+            --neon-green: #22d3ee;
+            --neon-green-glow: 0 0 15px rgba(34, 211, 238, 0.6), 0 0 30px rgba(34, 211, 238, 0.25);
+            --neon-magenta: #a855f7;
+            --neon-magenta-glow: 0 0 15px rgba(168, 85, 247, 0.6), 0 0 30px rgba(168, 85, 247, 0.25);
+            --neon-purple: #a855f7;
+            --neon-amber: #fbbf24;
             --card-gold: #fbbf24;
             --text-glow: #e2f3fe;
             --text-dim: #738aa6;
@@ -83,11 +83,11 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             font-weight: 800;
             letter-spacing: 2px;
             color: var(--neon-cyan);
-            background: rgba(0, 243, 255, 0.08);
-            border: 1px solid rgba(0, 243, 255, 0.4);
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(34, 211, 238, 0.4);
             padding: 5px 16px;
             border-radius: 30px;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
             margin-bottom: 8px;
             text-transform: uppercase;
         }
@@ -99,7 +99,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             color: #fff;
             letter-spacing: 2px;
             text-transform: uppercase;
-            text-shadow: 0 0 20px rgba(0, 243, 255, 0.7), 0 0 40px rgba(0, 243, 255, 0.3);
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.7), 0 0 40px rgba(34, 211, 238, 0.3);
             margin-bottom: 6px;
         }
 
@@ -111,7 +111,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             flex-wrap: wrap;
             gap: 12px;
             background: rgba(13, 22, 44, 0.9);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            border: 1px solid rgba(34, 211, 238, 0.3);
             border-radius: 12px;
             padding: 10px 18px;
             margin-bottom: 16px;
@@ -137,7 +137,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             align-items: center;
             justify-content: center;
             font-size: 1.1rem;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
         }
 
         .collection-metrics-dock {
@@ -172,7 +172,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             align-items: center;
             margin: 0 0 20px 0;
             background: rgba(13, 22, 44, 0.85);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            border: 1px solid rgba(34, 211, 238, 0.35);
             border-radius: 12px;
             padding: 8px 12px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
@@ -182,7 +182,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
         .tab-btn {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(8, 14, 28, 0.95) 100%);
-            border: 1px solid rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(34, 211, 238, 0.2);
             color: var(--text-dim);
             font-family: var(--font-orbitron);
             font-size: 0.82rem;
@@ -199,19 +199,19 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         .tab-btn:hover {
             color: #fff;
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
         }
 
         .tab-btn.active {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.25) 0%, rgba(176, 38, 255, 0.25) 100%);
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%);
             border-color: var(--neon-cyan);
             color: #fff;
-            box-shadow: 0 0 16px rgba(0, 243, 255, 0.45);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
         }
 
         /* BUTTONS */
         .btn-action-main {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.2) 0%, rgba(0, 255, 136, 0.2) 100%);
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2) 0%, rgba(34, 211, 238, 0.2) 100%);
             border: 1px solid var(--neon-cyan);
             color: #fff;
             font-family: var(--font-orbitron);
@@ -223,7 +223,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             align-items: center;
             justify-content: center;
             gap: 6px;
-            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
         }
         .btn-action-main:hover {
             box-shadow: var(--neon-cyan-glow);
@@ -273,7 +273,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.4), inset 0 0 25px rgba(255, 0, 127, 0.2);
+            box-shadow: 0 0 35px rgba(34, 211, 238, 0.4), inset 0 0 25px rgba(168, 85, 247, 0.2);
             cursor: pointer;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
             position: relative;
@@ -282,7 +282,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
         .booster-pack-box:hover {
             transform: scale(1.05) rotate(1deg);
-            box-shadow: 0 0 50px rgba(0, 243, 255, 0.7), inset 0 0 35px rgba(255, 0, 127, 0.4);
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.7), inset 0 0 35px rgba(168, 85, 247, 0.4);
         }
 
         @keyframes packFloat {
@@ -348,7 +348,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         .card-face-back {
             background: radial-gradient(circle at 50% 50%, #1e1e38 0%, #0b0f1e 100%);
             border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -377,7 +377,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         /* ================= YOUR AVAILABLE CARDS ================= */
         .all-cards-section {
             background: var(--surface-cyber);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            border: 1px solid rgba(34, 211, 238, 0.3);
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
@@ -385,7 +385,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
         .deck-builder-control-card {
             background: rgba(13, 22, 44, 0.85);
-            border: 1px solid rgba(0, 243, 255, 0.25);
+            border: 1px solid rgba(34, 211, 238, 0.25);
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 16px;
@@ -405,7 +405,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         .cards-search-input {
             width: 100%;
             background: rgba(13, 22, 44, 0.85);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            border: 1px solid rgba(34, 211, 238, 0.35);
             border-radius: 6px;
             padding: 10px 14px;
             color: #fff;
@@ -416,7 +416,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
         .cards-search-input:focus {
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
         }
 
         .filter-chip-row {
@@ -449,11 +449,11 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             border-color: var(--neon-cyan);
         }
         .filter-chip.active {
-            background: rgba(0, 243, 255, 0.2);
+            background: rgba(34, 211, 238, 0.2);
             border-color: var(--neon-cyan);
             color: #fff;
             font-weight: 700;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
         }
 
         .all-cards-grid {
@@ -476,7 +476,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         .owned-card-box:hover {
             transform: translateY(-2px);
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 18px rgba(0, 243, 255, 0.25);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
         }
 
         .qty-badge {
@@ -514,7 +514,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
         .side-column-panel {
             background: var(--surface-cyber);
-            border: 1px solid rgba(0, 243, 255, 0.3);
+            border: 1px solid rgba(34, 211, 238, 0.3);
             border-radius: 12px;
             padding: 16px;
             display: flex;
@@ -530,7 +530,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             background: rgba(2, 4, 9, 0.6);
         }
         .side-column-panel::-webkit-scrollbar-thumb {
-            background: rgba(0, 243, 255, 0.3);
+            background: rgba(34, 211, 238, 0.3);
             border-radius: 3px;
         }
         .side-column-panel::-webkit-scrollbar-thumb:hover {
@@ -540,10 +540,10 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
         .tcg-playmat-container {
             background: rgba(6, 11, 23, 0.95);
-            border: 2px solid rgba(0, 243, 255, 0.4);
+            border: 2px solid rgba(34, 211, 238, 0.4);
             border-radius: 14px;
             padding: 16px;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(0, 243, 255, 0.05);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(34, 211, 238, 0.05);
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -581,11 +581,11 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             border: 2px solid var(--neon-cyan);
             border-radius: 12px;
             padding: 14px;
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.35);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.35);
         }
         .opp-active-card {
             border-color: var(--neon-magenta);
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.35);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
         }
 
         .arena-divider-bar {
@@ -597,7 +597,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         .divider-line {
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.4), transparent);
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.4), transparent);
         }
         .divider-badge {
             font-family: var(--font-orbitron);
@@ -640,7 +640,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090e1a 100%);
             border: 2px solid var(--neon-cyan);
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(34, 211, 238, 0.2);
             position: relative;
             display: flex;
             flex-direction: column;
@@ -652,12 +652,12 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
         .face-down-deck-box:hover:not(.deck-disabled) {
             transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.5), inset 0 0 15px rgba(0, 243, 255, 0.35);
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.5), inset 0 0 15px rgba(34, 211, 238, 0.35);
             border-color: #38bdf8;
         }
         .face-down-deck-box.opp-deck {
             border-color: var(--neon-magenta);
-            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3), inset 0 0 10px rgba(255, 0, 127, 0.2);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3), inset 0 0 10px rgba(168, 85, 247, 0.2);
             cursor: not-allowed;
             pointer-events: none !important;
         }
@@ -704,7 +704,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             font-size: 0.72rem;
             font-weight: 900;
             color: #fff;
-            text-shadow: 0 0 6px rgba(0, 243, 255, 0.8);
+            text-shadow: 0 0 6px rgba(34, 211, 238, 0.8);
         }
 
         /* MODALS */
@@ -727,13 +727,13 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             padding: 24px;
             width: 100%;
             max-width: 440px;
-            box-shadow: 0 0 40px rgba(0, 243, 255, 0.5);
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.5);
         }
 
         .neon-input {
             width: 100%;
             background: rgba(2, 4, 9, 0.8);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            border: 1px solid rgba(34, 211, 238, 0.35);
             border-radius: 6px;
             padding: 10px 14px;
             color: #fff;
@@ -745,7 +745,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         }
         .neon-input:focus {
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
         }
     </style>
 </head>
@@ -811,7 +811,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
         <div id="view-pack" style="display:none;">
             <div class="pack-open-container">
                 <div class="pack-hero-stage">
-                    <div style="font-family:var(--font-orbitron); font-size:1.4rem; font-weight:900; color:var(--neon-cyan); margin-bottom:8px; text-shadow:0 0 15px rgba(0,243,255,0.6);">
+                    <div style="font-family:var(--font-orbitron); font-size:1.4rem; font-weight:900; color:var(--neon-cyan); margin-bottom:8px; text-shadow:0 0 15px rgba(34, 211, 238,0.6);">
                         🎁 OFFICIAL 8-CARD BOOSTER PACK
                     </div>
                     <div style="font-size:0.85rem; color:var(--text-dim); margin-bottom:18px;">
@@ -838,14 +838,14 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         <div style="font-family:var(--font-orbitron); font-size:1.1rem; color:var(--neon-green); font-weight:800;">
                             🎴 CLICK EACH CARD TO REVEAL (<span id="revealed-count">0</span>/8 REVEALED)
                         </div>
-                        <button class="btn-cyber-sm" style="background:rgba(0,243,255,0.15); border-color:var(--neon-cyan); color:var(--neon-cyan);" onclick="revealAllPackCards()">
+                        <button class="btn-cyber-sm" style="background:rgba(34, 211, 238,0.15); border-color:var(--neon-cyan); color:var(--neon-cyan);" onclick="revealAllPackCards()">
                             ⚡ REVEAL ALL CARDS
                         </button>
                     </div>
                     <div id="pack-cards-grid" class="pack-reveal-grid"></div>
 
                     <!-- Post-Reveal Summary Banner -->
-                    <div id="pack-summary-dock" style="display:none; width:100%; max-width:1200px; margin-top:24px; background:rgba(13,22,44,0.9); border:2px solid var(--neon-green); border-radius:12px; padding:20px; text-align:center; box-shadow:0 0 30px rgba(0,255,136,0.3);">
+                    <div id="pack-summary-dock" style="display:none; width:100%; max-width:1200px; margin-top:24px; background:rgba(13,22,44,0.9); border:2px solid var(--neon-green); border-radius:12px; padding:20px; text-align:center; box-shadow:0 0 30px rgba(34, 211, 238,0.3);">
                         <div style="font-family:var(--font-orbitron); font-size:1.3rem; color:var(--neon-green); font-weight:900; margin-bottom:8px;">
                             🎉 PACK OPENED SUCCESSFULLY!
                         </div>
@@ -885,7 +885,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         <button class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #f59e0b, #eab308); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(245,158,11,0.4);" onclick="quickAutoFillAndStartBattle()">
                             ⚡ QUICK AUTO-FILL & START BATTLE
                         </button>
-                        <button class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #00f3ff, #00ff88); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(0,255,136,0.4);" onclick="saveAndStartBattle()">
+                        <button class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(34, 211, 238,0.4);" onclick="saveAndStartBattle()">
                             ⚔️ SAVE & START BATTLE
                         </button>
                     </div>
@@ -893,7 +893,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             </div>
 
             <!-- 3-SLOT 60-CARD DECK BUILDER DOCK -->
-            <div class="deck-builder-control-card" style="border: 2px solid var(--neon-cyan); box-shadow: 0 0 25px rgba(0,243,255,0.25); margin-bottom: 20px;">
+            <div class="deck-builder-control-card" style="border: 2px solid var(--neon-cyan); box-shadow: 0 0 25px rgba(34, 211, 238,0.25); margin-bottom: 20px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
                     <div>
                         <div style="display:flex; align-items:center; gap:10px;">
@@ -907,7 +907,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         </div>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <button id="btn-save-start-battle" class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #00f3ff, #00ff88); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(0,255,136,0.4);" onclick="saveAndStartBattle()">
+                        <button id="btn-save-start-battle" class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(34, 211, 238,0.4);" onclick="saveAndStartBattle()">
                             ⚔️ SAVE & START BATTLE
                         </button>
                         <button id="btn-save-deck" class="btn-action-main" style="padding:8px 16px; font-size:0.8rem; border-color:var(--neon-cyan);" onclick="saveCurrentDeckSlot()">
@@ -916,7 +916,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         <button id="btn-select-battle-deck" class="btn-action-main" style="padding:8px 16px; font-size:0.8rem; border-color:var(--neon-green); box-shadow:var(--neon-green-glow);" onclick="selectCurrentDeckForBattle()">
                             ⚔️ SELECT FOR BATTLE
                         </button>
-                        <button id="btn-take-to-battle" class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #00f3ff, #00ff88); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(0,255,136,0.4);" onclick="startBattleWithCurrentDeck()">
+                        <button id="btn-take-to-battle" class="btn-action-main" style="padding:8px 18px; font-size:0.8rem; background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; box-shadow:0 0 15px rgba(34, 211, 238,0.4);" onclick="startBattleWithCurrentDeck()">
                             ⚔️ TAKE TO BATTLE
                         </button>
                         <button class="btn-cyber-sm" style="background:linear-gradient(135deg, #f59e0b, #eab308); color:#000; font-weight:900; padding:8px 12px; font-size:0.75rem; border:none; box-shadow:0 0 10px rgba(245,158,11,0.3);" onclick="autoCompleteBalancedDeck()" title="Automatically balance your deck with Pokémon, Trainers, and matching Energies to reach 60 cards">
@@ -929,7 +929,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 </div>
 
                 <!-- Deck Tabs (Slot 1, Slot 2, Slot 3) -->
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(0,243,255,0.2); padding-bottom:8px;">
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(34, 211, 238,0.2); padding-bottom:8px;">
                     <button id="deck-tab-1" class="tab-btn active" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(1)">My Deck 1 (<span id="deck-count-tab-1">0</span>/60)</button>
                     <button id="deck-tab-2" class="tab-btn" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(2)">My Deck 2 (<span id="deck-count-tab-2">0</span>/60)</button>
                     <button id="deck-tab-3" class="tab-btn" style="padding:6px 14px; font-size:0.78rem;" onclick="switchDeckSlot(3)">My Deck 3 (<span id="deck-count-tab-3">0</span>/60)</button>
@@ -940,7 +940,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 </div>
 
                 <!-- Deck Card Tray (chips of cards in current deck) -->
-                <div id="deck-cards-tray" style="display:flex; flex-wrap:wrap; gap:6px; min-height:48px; max-height:160px; overflow-y:auto; background:rgba(2,4,9,0.7); border:1px solid rgba(0,243,255,0.15); border-radius:6px; padding:8px;">
+                <div id="deck-cards-tray" style="display:flex; flex-wrap:wrap; gap:6px; min-height:48px; max-height:160px; overflow-y:auto; background:rgba(2,4,9,0.7); border:1px solid rgba(34, 211, 238,0.15); border-radius:6px; padding:8px;">
                     <div style="color:var(--text-dim); font-size:0.75rem; font-style:italic; width:100%; text-align:center; padding:10px 0;">This deck is empty. Click "+ ADD TO DECK" on any card below to add up to 60 cards.</div>
                 </div>
             </div>
@@ -983,7 +983,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             </div>
 
             <!-- EMPTY COLLECTION PROMPT -->
-            <div id="empty-collection-box" style="display:none; text-align:center; padding:40px 20px; background:rgba(2,4,9,0.7); border:1px dashed rgba(0,243,255,0.3); border-radius:10px;">
+            <div id="empty-collection-box" style="display:none; text-align:center; padding:40px 20px; background:rgba(2,4,9,0.7); border:1px dashed rgba(34, 211, 238,0.3); border-radius:10px;">
                 <div style="font-size:3rem; margin-bottom:8px;">📦</div>
                 <div style="font-family:var(--font-orbitron); font-size:1.1rem; color:#fff; font-weight:800; margin-bottom:6px;">Your collection is currently empty!</div>
                 <div style="font-size:0.85rem; color:var(--text-dim); margin-bottom:18px;">Open card packs in the "Open Card Pack" section to start collecting Pokémon, Trainer, and Energy cards!</div>
@@ -1005,7 +1005,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     </div>
 
                     <!-- WIN RATE & CONFIDENCE INTERVAL -->
-                    <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(0,243,255,0.2); border-radius:8px; padding:10px; text-align:center;">
+                    <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(34, 211, 238,0.2); border-radius:8px; padding:10px; text-align:center;">
                         <div style="font-size:0.7rem; color:var(--text-dim); font-family:var(--font-orbitron);">LIVE MATCH WIN RATE</div>
                         <div id="left-win-pct" style="font-family:var(--font-orbitron); font-size:1.8rem; font-weight:900; color:var(--neon-cyan);">--%</div>
                         <div id="left-confidence-interval" style="font-size:0.68rem; color:#94a3b8; font-family:var(--font-mono); margin-top:2px;">95% CI: [--%, --%] &bull; 100 Sims</div>
@@ -1019,7 +1019,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     </div>
 
                     <!-- THE WINNING ROUTE ROADMAP -->
-                    <div id="left-winning-route-box" style="background:rgba(0,243,255,0.04); border:1px solid rgba(0,243,255,0.3); border-radius:8px; padding:10px;">
+                    <div id="left-winning-route-box" style="background:rgba(34, 211, 238,0.04); border:1px solid rgba(34, 211, 238,0.3); border-radius:8px; padding:10px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                             <div style="font-family:var(--font-orbitron); font-size:0.72rem; color:var(--neon-cyan); font-weight:800;">🎯 THE WINNING ROUTE</div>
                             <span id="left-route-turns" class="cyber-badge" style="font-size:0.62rem; padding:1px 6px; border-color:var(--neon-green); color:var(--neon-green);">3 TURNS</span>
@@ -1044,7 +1044,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     </div>
 
                     <!-- PREDICTED OPPONENT COUNTER & RESPONSE -->
-                    <div id="left-opponent-responses-box" style="background:rgba(255,0,127,0.04); border:1px solid rgba(255,0,127,0.25); border-radius:8px; padding:10px;">
+                    <div id="left-opponent-responses-box" style="background:rgba(168, 85, 247,0.04); border:1px solid rgba(168, 85, 247,0.25); border-radius:8px; padding:10px;">
                         <div style="font-family:var(--font-orbitron); font-size:0.7rem; color:var(--neon-magenta); margin-bottom:4px;">🔮 PREDICTED OPPONENT COUNTER</div>
                         <div id="left-opp-dangerous" style="font-size:0.75rem; color:#fca5a5; font-weight:700;">Anticipating opponent counter-offensive...</div>
                         <div id="left-opp-counter" style="font-size:0.72rem; color:#cbd5e1; margin-top:4px; line-height:1.3;">Counter-strategy: Preserve bench reserve security.</div>
@@ -1072,7 +1072,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 <!-- CENTER COLUMN: TCG BATTLE ARENA PLAYMAT -->
                 <div class="tcg-playmat-container">
                     <!-- SETUP PHASE BANNER -->
-                    <div id="match-setup-banner" style="display:none; background:rgba(0,243,255,0.08); border:1px solid var(--neon-cyan); border-radius:8px; padding:12px 16px; margin-bottom:12px;">
+                    <div id="match-setup-banner" style="display:none; background:rgba(34, 211, 238,0.08); border:1px solid var(--neon-cyan); border-radius:8px; padding:12px 16px; margin-bottom:12px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <div style="font-family:var(--font-orbitron); font-size:0.95rem; font-weight:900; color:var(--neon-cyan);">
@@ -1083,7 +1083,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                                 </div>
                             </div>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button id="btn-quick-start" class="btn-action-main" style="background:linear-gradient(135deg, #00f3ff, #00ff88); color:#000; font-weight:900; border:none; padding:6px 14px; font-size:0.75rem;" onclick="autoPlaceSetupAndBattle()">
+                                <button id="btn-quick-start" class="btn-action-main" style="background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; padding:6px 14px; font-size:0.75rem;" onclick="autoPlaceSetupAndBattle()">
                                     ⚡ QUICK START (AUTO-PLACE & BATTLE)
                                 </button>
                                 <button id="btn-mulligan" class="btn-cyber-sm" style="border-color:var(--neon-amber); color:#fef08a; padding:6px 12px; font-size:0.75rem;" onclick="triggerMulligan()">
@@ -1094,7 +1094,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                                 </button>
                             </div>
                         </div>
-                        <div id="setup-ai-rec-box" style="display:none; margin-top:10px; background:rgba(2,6,18,0.85); border:1px solid rgba(0,243,255,0.4); border-radius:6px; padding:8px 12px; font-size:0.75rem;">
+                        <div id="setup-ai-rec-box" style="display:none; margin-top:10px; background:rgba(2,6,18,0.85); border:1px solid rgba(34, 211, 238,0.4); border-radius:6px; padding:8px 12px; font-size:0.75rem;">
                         </div>
                     </div>
 
@@ -1114,7 +1114,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                             <div class="section-label" style="color:var(--neon-magenta); font-size:0.65rem;"><span>AI DECK (FACE-DOWN)</span></div>
                             <div id="opp-face-down-deck" class="face-down-deck-box opp-deck" title="AI Opponent Deck (Strictly Isolated - Cannot be viewed or drawn by player)">
                                 <div class="deck-card-back-pattern">
-                                    <div class="deck-pokeball-icon" style="box-shadow:0 0 10px rgba(255,0,127,0.4);">
+                                    <div class="deck-pokeball-icon" style="box-shadow:0 0 10px rgba(168, 85, 247,0.4);">
                                         <div class="deck-pokeball-center"></div>
                                     </div>
                                     <div class="deck-counter-badge" style="color:#f472b6;"><span id="opp-deck-count">55</span></div>
@@ -1170,8 +1170,8 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     </div>
 
                     <!-- SETUP BOTTOM ACTIONS BAR (Active during SETUP phase) -->
-                    <div id="setup-bottom-actions-bar" class="match-actions-bar" style="display:none; background:rgba(0,243,255,0.08); border:1px solid var(--neon-cyan); border-radius:8px; padding:10px 14px; margin-top:12px;">
-                        <button class="btn-action-main" style="background:linear-gradient(135deg, #00f3ff, #00ff88); color:#000; font-weight:900; border:none; padding:8px 18px; font-size:0.8rem; box-shadow:0 0 15px rgba(0,255,136,0.4);" onclick="autoPlaceSetupAndBattle()">
+                    <div id="setup-bottom-actions-bar" class="match-actions-bar" style="display:none; background:rgba(34, 211, 238,0.08); border:1px solid var(--neon-cyan); border-radius:8px; padding:10px 14px; margin-top:12px;">
+                        <button class="btn-action-main" style="background:linear-gradient(135deg, #22d3ee, #22d3ee); color:#000; font-weight:900; border:none; padding:8px 18px; font-size:0.8rem; box-shadow:0 0 15px rgba(34, 211, 238,0.4);" onclick="autoPlaceSetupAndBattle()">
                             ⚡ AUTO-PLACE & START BATTLE
                         </button>
                         <button class="btn-cyber-sm" style="border-color:var(--neon-amber); color:#fef08a; padding:8px 14px; font-size:0.75rem;" onclick="triggerMulligan()">
@@ -1205,7 +1205,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 <!-- RIGHT COLUMN: SCOREBOARD & LOGS -->
                 <div class="side-column-panel">
                     <div class="section-label"><span>📊 SCOREBOARD & LOGS</span></div>
-                    <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(0,243,255,0.2); border-radius:8px; padding:10px;">
+                    <div style="background:rgba(2,4,9,0.8); border:1px solid rgba(34, 211, 238,0.2); border-radius:8px; padding:10px;">
                         <div style="display:flex; justify-content:space-between; font-family:var(--font-orbitron); font-size:0.85rem;">
                             <span style="color:var(--neon-green);">YOUR PRIZES: <b id="p-ko-count" style="font-size:1.1rem;">0</b>/6</span>
                             <span style="color:var(--neon-magenta);">OPP PRIZES: <b id="opp-ko-count" style="font-size:1.1rem;">0</b>/6</span>
@@ -1915,7 +1915,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
                 const dupBadge = isDup
                     ? `<span style="background:rgba(245,158,11,0.25); border:1px solid #f59e0b; color:#fde68a; font-size:0.65rem; padding:2px 6px; border-radius:4px; font-weight:800;">🔁 DUPLICATE (+1) [Now: ×${newQty}]</span>`
-                    : `<span style="background:rgba(0,255,136,0.2); border:1px solid #00ff88; color:#86efac; font-size:0.65rem; padding:2px 6px; border-radius:4px; font-weight:800;">✨ NEW CARD!</span>`;
+                    : `<span style="background:rgba(34, 211, 238,0.2); border:1px solid #22d3ee; color:#86efac; font-size:0.65rem; padding:2px 6px; border-radius:4px; font-weight:800;">✨ NEW CARD!</span>`;
 
                 wrapper.innerHTML = `
                     <div class="card-flip-inner">
@@ -3333,7 +3333,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 let cardBacksHtml = '';
                 for (let i = 0; i < oppHandCount; i++) {
                     cardBacksHtml += `
-                        <div style="width:34px; height:48px; background:radial-gradient(circle at 50% 50%, #1e293b, #090e1a); border:1px solid rgba(255,0,127,0.4); border-radius:4px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 6px rgba(255,0,127,0.2);">
+                        <div style="width:34px; height:48px; background:radial-gradient(circle at 50% 50%, #1e293b, #090e1a); border:1px solid rgba(168, 85, 247,0.4); border-radius:4px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 0 6px rgba(168, 85, 247,0.2);">
                             <div style="width:16px; height:16px; border-radius:50%; border:1px solid rgba(255,255,255,0.6); background:linear-gradient(180deg, #ef4444 50%, #fff 50%); display:flex; align-items:center; justify-content:center;">
                                 <div style="width:5px; height:5px; background:#000; border-radius:50%;"></div>
                             </div>
@@ -3385,7 +3385,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     }
                 }
                 box.innerHTML = `
-                    <div style="padding:20px; text-align:center; color:var(--text-dim); border:2px dashed ${placePrompt ? 'var(--neon-cyan)' : 'rgba(255,255,255,0.15)'}; border-radius:8px; background:${placePrompt ? 'rgba(0,243,255,0.06)' : 'transparent'};">
+                    <div style="padding:20px; text-align:center; color:var(--text-dim); border:2px dashed ${placePrompt ? 'var(--neon-cyan)' : 'rgba(255,255,255,0.15)'}; border-radius:8px; background:${placePrompt ? 'rgba(34, 211, 238,0.06)' : 'transparent'};">
                         <div style="font-size:1.8rem; margin-bottom:4px;">👑</div>
                         <div style="font-family:var(--font-orbitron); font-size:0.85rem; font-weight:800; color:${placePrompt ? 'var(--neon-cyan)' : 'var(--text-dim)'};">NO ACTIVE POKÉMON</div>
                         <div style="font-size:0.7rem; margin-top:2px;">Select a Basic Pokémon from hand to place here!</div>
@@ -3452,7 +3452,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 }
 
                 attacksHtml += `
-                    <div style="background:rgba(255,255,255,0.04); padding:6px 8px; border-radius:4px; margin-top:4px; border:1px solid ${costDetails.canAfford ? 'rgba(0,255,136,0.2)' : 'rgba(239,68,68,0.2)'};">
+                    <div style="background:rgba(255,255,255,0.04); padding:6px 8px; border-radius:4px; margin-top:4px; border:1px solid ${costDetails.canAfford ? 'rgba(34, 211, 238,0.2)' : 'rgba(239,68,68,0.2)'};">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                             <div>
                                 <div style="font-weight:800; font-size:0.78rem;">${atk.name}</div>
@@ -3504,7 +3504,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 ? attachedList.map(e => {
                     const etype = normalizeEnergyTypeJs(e);
                     const emoji = ENERGY_EMOJI_MAP[etype] || '⚡';
-                    return `<span style="background:rgba(0,243,255,0.18); border:1px solid var(--neon-cyan); border-radius:4px; padding:2px 6px; font-size:0.72rem; margin-right:4px; font-weight:700; display:inline-flex; align-items:center; gap:3px;">${emoji} ${etype}</span>`;
+                    return `<span style="background:rgba(34, 211, 238,0.18); border:1px solid var(--neon-cyan); border-radius:4px; padding:2px 6px; font-size:0.72rem; margin-right:4px; font-weight:700; display:inline-flex; align-items:center; gap:3px;">${emoji} ${etype}</span>`;
                 }).join('')
                 : '<span style="color:var(--text-dim); font-size:0.7rem; font-style:italic;">None Attached</span>';
 
@@ -3514,12 +3514,12 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             );
             if (isEnergySelected && !CURRENT_MATCH_STATE.energy_attached_this_turn) {
                 box.style.border = '2px dashed var(--neon-green)';
-                box.style.boxShadow = '0 0 16px rgba(0, 255, 136, 0.5), inset 0 0 10px rgba(0, 255, 136, 0.15)';
+                box.style.boxShadow = '0 0 16px rgba(34, 211, 238, 0.5), inset 0 0 10px rgba(34, 211, 238, 0.15)';
                 box.style.cursor = 'pointer';
                 box.setAttribute('onclick', "playSelectedCard('active')");
                 box.setAttribute('title', '👉 Click to Attach selected Energy to Active Pokémon!');
             } else {
-                box.style.border = '1px solid rgba(0, 243, 255, 0.3)';
+                box.style.border = '1px solid rgba(34, 211, 238, 0.3)';
                 box.style.boxShadow = 'none';
                 box.style.cursor = 'default';
                 box.removeAttribute('onclick');
@@ -3538,7 +3538,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 </div>
 
                 <div style="display:flex; gap:12px; align-items:flex-start;">
-                    <div class="active-card-img-box" style="width:85px; height:110px; min-width:85px; background:rgba(2,4,9,0.85); border:2px solid ${isPlayer ? 'var(--neon-cyan)' : 'var(--neon-magenta)'}; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px ${isPlayer ? 'rgba(0,243,255,0.25)' : 'rgba(255,0,85,0.25)'}; position:relative;">
+                    <div class="active-card-img-box" style="width:85px; height:110px; min-width:85px; background:rgba(2,4,9,0.85); border:2px solid ${isPlayer ? 'var(--neon-cyan)' : 'var(--neon-magenta)'}; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 0 12px ${isPlayer ? 'rgba(34, 211, 238,0.25)' : 'rgba(255,0,85,0.25)'}; position:relative;">
                         <img src="${imgUrl}" alt="${pkmn.name}" style="max-width:100%; max-height:100%; object-fit:contain;"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div style="display:none; font-size:2.2rem;">🐉</div>
@@ -3722,7 +3722,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                                 <span style="color:var(--neon-cyan); font-weight:900;">🧠 AI RECOMMENDATION:</span>
                                 <span style="color:#fff; margin-left:6px;">${aiRec.summary}</span>
                             </div>
-                            <button class="btn-action-main" style="background:rgba(0,243,255,0.2); border-color:var(--neon-cyan); color:#00f3ff; padding:4px 10px; font-size:0.72rem; font-weight:800;" onclick="applyAiSetupRecommendation()">
+                            <button class="btn-action-main" style="background:rgba(34, 211, 238,0.2); border-color:var(--neon-cyan); color:#22d3ee; padding:4px 10px; font-size:0.72rem; font-weight:800;" onclick="applyAiSetupRecommendation()">
                                 ⚡ APPLY AI SETUP
                             </button>
                         </div>
@@ -3790,7 +3790,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 }
 
                 selectedActionBar = `
-                    <div style="background:rgba(0, 243, 255, 0.08); border:1px solid var(--neon-cyan); border-radius:6px; padding:8px 12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; box-shadow:0 0 12px rgba(0,243,255,0.2); width:100%;">
+                    <div style="background:rgba(34, 211, 238, 0.08); border:1px solid var(--neon-cyan); border-radius:6px; padding:8px 12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; box-shadow:0 0 12px rgba(34, 211, 238,0.2); width:100%;">
                         <div style="display:flex; align-items:center; gap:8px;">
                             <span style="color:var(--neon-cyan); font-weight:900; font-size:0.78rem;">👉 SELECTED:</span>
                             <span style="color:#fff; font-weight:800; font-size:0.85rem;">${sName}</span>
@@ -3827,22 +3827,22 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
 
                 // Check AI recommendation tags
                 let aiBadge = '';
-                let borderGlow = isSelected ? 'var(--neon-cyan)' : 'rgba(0,243,255,0.3)';
+                let borderGlow = isSelected ? 'var(--neon-cyan)' : 'rgba(34, 211, 238,0.3)';
                 if (aiRec && isBasic) {
                     if (aiRec.recommended_main && aiRec.recommended_main.card_name === cname) {
-                        aiBadge = `<span style="background:rgba(0,243,255,0.25); border:1px solid var(--neon-cyan); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:var(--neon-cyan); font-weight:900;">⭐ AI MAIN (${aiRec.recommended_main.winning_probability_pct})</span>`;
+                        aiBadge = `<span style="background:rgba(34, 211, 238,0.25); border:1px solid var(--neon-cyan); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:var(--neon-cyan); font-weight:900;">⭐ AI MAIN (${aiRec.recommended_main.winning_probability_pct})</span>`;
                         if (!isSelected) borderGlow = 'var(--neon-cyan)';
                     } else if (aiRec.recommended_bench && aiRec.recommended_bench.some(b => b.card_name === cname)) {
                         const bObj = aiRec.recommended_bench.find(b => b.card_name === cname);
-                        aiBadge = `<span style="background:rgba(0,255,136,0.2); border:1px solid var(--neon-green); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:#86efac; font-weight:800;">⭐ AI BENCH (${bObj ? bObj.winning_probability_pct : 'High'})</span>`;
+                        aiBadge = `<span style="background:rgba(34, 211, 238,0.2); border:1px solid var(--neon-green); border-radius:3px; padding:1px 5px; font-size:0.62rem; color:#86efac; font-weight:800;">⭐ AI BENCH (${bObj ? bObj.winning_probability_pct : 'High'})</span>`;
                         if (!isSelected) borderGlow = 'var(--neon-green)';
                     }
                 }
 
                 const selectedBadge = isSelected ? `<span style="background:var(--neon-cyan); color:#000; font-weight:900; font-size:0.6rem; padding:1px 5px; border-radius:3px; margin-left:4px;">SELECTED</span>` : '';
                 const selectedStyles = isSelected 
-                    ? `border: 2px solid var(--neon-cyan); box-shadow: 0 0 15px rgba(0,243,255,0.7), inset 0 0 8px rgba(0,243,255,0.2); transform: translateY(-4px); background: rgba(0, 243, 255, 0.12);` 
-                    : `border: 1px solid ${borderGlow}; box-shadow: ${borderGlow !== 'rgba(0,243,255,0.3)' ? '0 0 10px ' + borderGlow : 'none'}; background: rgba(8,14,28,0.95);`;
+                    ? `border: 2px solid var(--neon-cyan); box-shadow: 0 0 15px rgba(34, 211, 238,0.7), inset 0 0 8px rgba(34, 211, 238,0.2); transform: translateY(-4px); background: rgba(34, 211, 238, 0.12);` 
+                    : `border: 1px solid ${borderGlow}; box-shadow: ${borderGlow !== 'rgba(34, 211, 238,0.3)' ? '0 0 10px ' + borderGlow : 'none'}; background: rgba(8,14,28,0.95);`;
 
                 if (isSetup) {
                     if (isBasic) {
@@ -4528,14 +4528,14 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                     stepsElem.innerHTML = wr.steps.map((s, idx) => {
                         if (idx < CURRENT_ROUTE_STEP_INDEX) {
                             return `
-                                <div style="background:rgba(0,255,136,0.08); border-left:3px solid var(--neon-green); padding:4px 8px; border-radius:3px; opacity:0.8;">
+                                <div style="background:rgba(34, 211, 238,0.08); border-left:3px solid var(--neon-green); padding:4px 8px; border-radius:3px; opacity:0.8;">
                                     <div style="font-weight:700; color:var(--neon-green);">Step ${s.step}: [COMPLETED ✅] <span style="text-decoration:line-through; color:var(--text-dim);">${s.action}</span></div>
                                     <div style="color:var(--text-dim); font-size:0.65rem;">Phase: ${s.phase} &bull; Action executed</div>
                                 </div>
                             `;
                         } else if (idx === CURRENT_ROUTE_STEP_INDEX) {
                             return `
-                                <div style="background:rgba(0,243,255,0.18); border-left:3px solid var(--neon-cyan); padding:5px 8px; border-radius:3px; box-shadow:0 0 10px rgba(0,243,255,0.25);">
+                                <div style="background:rgba(34, 211, 238,0.18); border-left:3px solid var(--neon-cyan); padding:5px 8px; border-radius:3px; box-shadow:0 0 10px rgba(34, 211, 238,0.25);">
                                     <div style="font-weight:800; color:#fff;">Step ${s.step}: [CURRENT STEP ⚡] <span style="color:var(--neon-cyan); font-weight:800;">${s.action}</span></div>
                                     <div style="color:var(--text-glow); font-size:0.65rem;">Phase: ${s.phase} &bull; Prizes: +${s.prizes_gained} (${s.remaining_needed} left)</div>
                                 </div>
@@ -4747,7 +4747,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                 }
 
                 list.innerHTML = data.history.map((h, idx) => `
-                    <div style="background:rgba(2,4,9,0.75); border:1px solid rgba(0,243,255,0.25); border-radius:8px; padding:14px;">
+                    <div style="background:rgba(2,4,9,0.75); border:1px solid rgba(34, 211, 238,0.25); border-radius:8px; padding:14px;">
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
                             <b style="color:var(--neon-cyan); font-family:var(--font-orbitron);">PACK #${data.history.length - idx}</b>
                             <span style="color:var(--text-dim); font-size:0.75rem; font-family:var(--font-mono);">${h.opened_at}</span>
@@ -4755,7 +4755,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             ${h.cards.map(c => `
                                 <div style="background:rgba(13,22,44,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:4px 8px; font-size:0.72rem;">
-                                    <b>${c.name}</b> <span style="color:var(--neon-amber);">[${c.rarity}]</span> ${c.is_duplicate ? '<span style="color:#f59e0b;">(Dup)</span>' : '<span style="color:#00ff88;">(New)</span>'}
+                                    <b>${c.name}</b> <span style="color:var(--neon-amber);">[${c.rarity}]</span> ${c.is_duplicate ? '<span style="color:#f59e0b;">(Dup)</span>' : '<span style="color:#22d3ee;">(New)</span>'}
                                 </div>
                             `).join('')}
                         </div>
@@ -4804,7 +4804,7 @@ HTML_DASHBOARD_CONTENT = """<!DOCTYPE html>
             }
 
             container.innerHTML = cards.map(c => `
-                <div style="background:rgba(13,22,44,0.85); border:1px solid rgba(0,243,255,0.2); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="background:rgba(13,22,44,0.85); border:1px solid rgba(34, 211, 238,0.2); border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
                         <b style="color:#fff; font-size:0.85rem;">${c.name}</b>
                         <div style="font-size:0.68rem; color:var(--text-dim);">${c.type}</div>
